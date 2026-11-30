@@ -60,8 +60,8 @@ final class BaseExporterTest extends TestCase
         $role = Role::query()->firstOrFail();
         $role->forceFill(['name' => '+cmd|calc'])->saveQuietly();
 
-        $userRow = (new UserExporter(new Export(), ['first_name' => 'First Name', 'last_name' => 'Last Name'], []))($user);
-        $roleRow = (new RoleExporter(new Export(), ['name' => 'Name'], []))($role);
+        $userRow = new UserExporter(new Export(), ['first_name' => 'First Name', 'last_name' => 'Last Name'], [])($user);
+        $roleRow = new RoleExporter(new Export(), ['name' => 'Name'], [])($role);
 
         $this->assertSame(['\'=HYPERLINK("https://evil.example")', 'Wildcat'], $userRow);
         $this->assertSame(["'+cmd|calc"], $roleRow);
@@ -84,10 +84,10 @@ final class BaseExporterTest extends TestCase
         $ticket = SupportTicket::factory()->for($person)->create();
         $person->delete();
 
-        $this->assertSame(['wil123', 'Willie Wildcat', 'wil123'], (new AuditExporter(new Export(), ['user.username' => 'Username', 'user.full_name' => 'Name', 'impersonator.username' => 'Impersonator'], []))($audit->fresh()));
-        $this->assertSame(['wil123', 'Willie Wildcat'], (new UserLoginRecordExporter(new Export(), ['user.username' => 'Username', 'user.full_name' => 'Name'], []))($signIn->fresh()));
-        $this->assertSame(['wil123'], (new ApiRequestLogExporter(new Export(), ['user.username' => 'Username'], []))($request->fresh()));
-        $this->assertSame(['Willie Wildcat', 'wil123'], (new SupportTicketExporter(new Export(), ['user.full_name' => 'Name', 'user.username' => 'Username'], []))($ticket->fresh()));
+        $this->assertSame(['wil123', 'Willie Wildcat', 'wil123'], new AuditExporter(new Export(), ['user.username' => 'Username', 'user.full_name' => 'Name', 'impersonator.username' => 'Impersonator'], [])($audit->fresh()));
+        $this->assertSame(['wil123', 'Willie Wildcat'], new UserLoginRecordExporter(new Export(), ['user.username' => 'Username', 'user.full_name' => 'Name'], [])($signIn->fresh()));
+        $this->assertSame(['wil123'], new ApiRequestLogExporter(new Export(), ['user.username' => 'Username'], [])($request->fresh()));
+        $this->assertSame(['Willie Wildcat', 'wil123'], new SupportTicketExporter(new Export(), ['user.full_name' => 'Name', 'user.username' => 'Username'], [])($ticket->fresh()));
     }
 
     public function test_the_completion_message_names_the_rows_and_any_failures(): void

@@ -35,76 +35,81 @@ function toJson(values: AuditValues): string {
 
 window.Alpine.data(
     "auditDiffViewer",
-    (oldValues: AuditValues, newValues: AuditValues) => ({
-        diffInstance: null as FileDiff | null,
-        diffStyle: "split" as NonNullable<BaseDiffOptions["diffStyle"]>,
-        lineDiffType: "word" as LineDiffTypes,
-        diffIndicators: "bars" as NonNullable<
-            BaseDiffOptions["diffIndicators"]
-        >,
-        overflow: "wrap" as NonNullable<BaseDiffOptions["overflow"]>,
+    (oldValues: AuditValues, newValues: AuditValues) => {
+        // Kept out of the component's data: Alpine wraps reactive objects in
+        // proxies, and FileDiff's private fields can't be read through one.
+        let diffInstance: FileDiff | null = null;
 
-        init() {
-            this.createDiff(toJson(oldValues), toJson(newValues));
+        return {
+            diffStyle: "split" as NonNullable<BaseDiffOptions["diffStyle"]>,
+            lineDiffType: "word" as LineDiffTypes,
+            diffIndicators: "bars" as NonNullable<
+                BaseDiffOptions["diffIndicators"]
+            >,
+            overflow: "wrap" as NonNullable<BaseDiffOptions["overflow"]>,
 
-            this.$watch("$store.theme", () => {
-                this.diffInstance?.setThemeType(getFilamentTheme());
-            });
-        },
+            init() {
+                this.createDiff(toJson(oldValues), toJson(newValues));
 
-        createDiff(oldJson: string, newJson: string) {
-            this.diffInstance?.cleanUp();
+                this.$watch("$store.theme", () => {
+                    diffInstance?.setThemeType(getFilamentTheme());
+                });
+            },
 
-            const container: HTMLElement = this.$refs.diffContainer;
-            while (container.firstChild) {
-                container.removeChild(container.firstChild);
-            }
+            createDiff(oldJson: string, newJson: string) {
+                diffInstance?.cleanUp();
 
-            const theme: ThemesType = {
-                dark: "pierre-dark",
-                light: "pierre-light",
-            };
+                const container: HTMLElement = this.$refs.diffContainer;
+                while (container.firstChild) {
+                    container.removeChild(container.firstChild);
+                }
 
-            this.diffInstance = new FileDiff({
-                theme,
-                themeType: getFilamentTheme(),
-                diffStyle: this.diffStyle,
-                lineDiffType: this.lineDiffType,
-                diffIndicators: this.diffIndicators,
-                overflow: this.overflow,
-                disableFileHeader: true,
-                disableLineNumbers: false,
-            });
+                const theme: ThemesType = {
+                    dark: "pierre-dark",
+                    light: "pierre-light",
+                };
 
-            this.diffInstance.render({
-                oldFile: {
-                    name: "previous_values.json",
-                    contents: oldJson,
-                },
-                newFile: {
-                    name: "new_values.json",
-                    contents: newJson,
-                },
-                containerWrapper: container,
-            });
-        },
+                diffInstance = new FileDiff({
+                    theme,
+                    themeType: getFilamentTheme(),
+                    diffStyle: this.diffStyle,
+                    lineDiffType: this.lineDiffType,
+                    diffIndicators: this.diffIndicators,
+                    overflow: this.overflow,
+                    disableFileHeader: true,
+                    disableLineNumbers: false,
+                });
 
-        updateOption(option: "diffStyle" | "overflow", value: string) {
-            if (option === "diffStyle") {
-                this.diffStyle = value as NonNullable<
-                    BaseDiffOptions["diffStyle"]
-                >;
-            } else {
-                this.overflow = value as NonNullable<
-                    BaseDiffOptions["overflow"]
-                >;
-            }
-            this.createDiff(toJson(oldValues), toJson(newValues));
-        },
+                diffInstance.render({
+                    oldFile: {
+                        name: "previous_values.json",
+                        contents: oldJson,
+                    },
+                    newFile: {
+                        name: "new_values.json",
+                        contents: newJson,
+                    },
+                    containerWrapper: container,
+                });
+            },
 
-        destroy() {
-            this.diffInstance?.cleanUp();
-            this.diffInstance = null;
-        },
-    }),
+            updateOption(option: "diffStyle" | "overflow", value: string) {
+                if (option === "diffStyle") {
+                    this.diffStyle = value as NonNullable<
+                        BaseDiffOptions["diffStyle"]
+                    >;
+                } else {
+                    this.overflow = value as NonNullable<
+                        BaseDiffOptions["overflow"]
+                    >;
+                }
+                this.createDiff(toJson(oldValues), toJson(newValues));
+            },
+
+            destroy() {
+                diffInstance?.cleanUp();
+                diffInstance = null;
+            },
+        };
+    },
 );
