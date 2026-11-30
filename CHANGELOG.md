@@ -6,13 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
-### Fixed
-
-- The changelog's RSS feed resolves relative links and images in an entry against the entry's page, with Chassis's new `Markdown\ResolveRelativeUrls`, so `[Contact Support](/support/contact)` works in a feed reader. `Changelog::bodyHtml()` takes the base URL as `$baseUrl`, and the feed renders entries with it, so their headings start at `<h2>` as on the entry's page.
+## [v3.5.0] - 2026-11-30
 
 ### Changed
 
 - Updated `northwestern-sysdev/chassis` to `^1.7.0`.
+- Updated PHP dependencies, including Laravel `13.44.1`, Filament `5.12.2`, Livewire `4.4.10`, Passport `13.12.0`, `laravel/mcp` `1.3.0`, Symfony `8.2`, swagger-php `7.11.0`, Pest `5.3.7`, PHPUnit `13.4.7`, PHPStan `2.3.7`, Larastan `3.15.0`, Rector `2.9.2`, and related transitive packages. Filament frontend assets were republished. PHPUnit stays at `13.4.7` until Pest allows `13.4.8`.
+- `rector.php` no longer lists `SetList::EARLY_RETURN`, which Rector `2.9` removes; its rules are now part of the code quality set the config already prepares.
+- Updated frontend dependencies, including Vite `8.4.0`, `@sentry/browser` and `@sentry/vite-plugin` `11.20.0`, `@pierre/diffs` `1.7.2`, Prettier `3.10.1`, and Playwright `1.65.1`.
+- Updated the documentation site to Astro `7.4.13`, Starlight `0.42.11`, Mermaid `12.4.0`, `astro-mermaid` `2.2.1`, `starlight-openapi` `0.27.1`, and `starlight-links-validator` `0.27.1`. Starlight stays on `0.42` because `0.43` removes the theme-picker API that `@nu-appdev/northwestern-starlight-theme` `1.9.0` calls.
+- Updated zizmor to `1.33.1`, the OpenTofu version in the commented validation steps and the deployment guide to `1.13.10`, and the browser tests' RustFS service to `1.0.7`. Every pinned GitHub Action was already at its latest release.
+
+### Fixed
+
+- The changelog's RSS feed resolves relative links and images in an entry against the entry's page, with Chassis's new `Markdown\ResolveRelativeUrls`, so `[Contact Support](/support/contact)` works in a feed reader. `Changelog::bodyHtml()` takes the base URL as `$baseUrl`, and the feed renders entries with it, so their headings start at `<h2>` as on the entry's page.
+- The audit diff viewer keeps its `FileDiff` outside the Alpine component's reactive data. `@pierre/diffs` `1.7` stores line state in private class fields, which can't be read through Alpine's proxy, so an audit record drew no diff and threw a `TypeError`.
+
+### Security
+
+- Resolved the 26 open Composer advisories. Filament `5.12.1` fixes mounted action authorization bypasses, RichEditor XSS and attachment exposure, hidden pivot attributes in relationship state, export formula injection, and email disclosure through malformed sign-in input. The rest are in `league/csv`, `phpseclib`, and Symfony's HTML sanitizer, HTTP kernel, mailer and routing components.
 
 ## [v3.4.0] - 2026-11-12
 
@@ -1139,7 +1151,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.5.0...HEAD
+[v3.5.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.4.0...v3.5.0
 [v3.4.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.3.0...v3.4.0
 [v3.3.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.2.0...v3.3.0
 [v3.2.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.1.0...v3.2.0
