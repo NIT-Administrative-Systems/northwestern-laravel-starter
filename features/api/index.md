@@ -203,15 +203,15 @@ Requests to protected API endpoints are logged to the `api_request_logs` table f
 
 Settings
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-logging-enabled)`API_REQUEST_LOGGING_ENABLED``true`
+[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-logging-enabled)`API_REQUEST_LOGGING_ENABLEDtrue`
 
 Turns request logging on or off
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-logging-slow-threshold-ms)`API_REQUEST_LOGGING_SLOW_THRESHOLD_MS``500`
+[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-logging-slow-threshold-ms)`API_REQUEST_LOGGING_SLOW_THRESHOLD_MS500`
 
 Requests slower than this many milliseconds are marked slow in the administration panel
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-log-retention-days)`API_REQUEST_LOG_RETENTION_DAYS``90`
+[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-api-request-log-retention-days)`API_REQUEST_LOG_RETENTION_DAYS90`
 
 Days before a log entry is deleted by the daily `model:prune`. See [Data Retention](https://laravel-starter.entapp.northwestern.edu/getting-started/initial-customization/#7-data-retention).
 
@@ -327,11 +327,11 @@ Two limits apply. A client over either gets a `429 Too Many Requests` Problem De
 
 Rate Limits
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-rate-limit-api-per-ip-per-minute)`RATE_LIMIT_API_PER_IP_PER_MINUTE``3600`
+[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-rate-limit-api-per-ip-per-minute)`RATE_LIMIT_API_PER_IP_PER_MINUTE3600`
 
 Maximum requests per minute per IP address, before authentication
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-rate-limit-api-per-minute)`RATE_LIMIT_API_PER_MINUTE``1800`
+[#](https://laravel-starter.entapp.northwestern.edu/features/api/#prop-rate-limit-api-per-minute)`RATE_LIMIT_API_PER_MINUTE1800`
 
 Maximum API requests per minute per client (or per user)
 

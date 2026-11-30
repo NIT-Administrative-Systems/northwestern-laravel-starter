@@ -48,15 +48,15 @@ php artisan db:seed:list
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-show-dependencies)`--show-dependencies``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-show-dependencies)`--show-dependenciesflag`
 
 Show full dependency tree
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-mermaid)`--mermaid``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-mermaid)`--mermaidflag`
 
 Output as Mermaid diagram
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-json)`--json``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-json)`--jsonflag`
 
 Output as JSON
 
@@ -92,11 +92,11 @@ php artisan db:snapshot:create my-snapshot-name
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename)`filename``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename)`filenameargument`
 
 Descriptive name for the snapshot. Defaults to `database-dump` if omitted.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-skip-schema-validation)`--skip-schema-validation``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-skip-schema-validation)`--skip-schema-validationflag`
 
 Skip schema validation checks
 
@@ -131,19 +131,19 @@ php artisan db:snapshot:restore my-snapshot-name
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-2)`filename``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-2)`filenameargument`
 
 Name of the snapshot to restore. Defaults to `database-dump` if omitted.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-skip-schema-validation-2)`--skip-schema-validation``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-skip-schema-validation-2)`--skip-schema-validationflag`
 
 Skip schema validation checks
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-backup)`--backup``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-backup)`--backupflag`
 
 Create a backup of the current database before restoring
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force)`--force``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force)`--forceflag`
 
 Skip confirmation prompt
 
@@ -187,7 +187,7 @@ php artisan db:snapshot:info my-snapshot-name
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-3)`filename``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-3)`filenameargument`
 
 Name of the snapshot to inspect. If omitted, an interactive selector is shown.
 
@@ -215,11 +215,11 @@ php artisan db:snapshot:delete my-snapshot-name
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-4)`filename``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-filename-4)`filenameargument`
 
 Name of the snapshot to delete. If omitted, an interactive selector is shown.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-all)`--all``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-all)`--allflag`
 
 Delete all snapshots
 
@@ -246,11 +246,11 @@ php artisan db:wake
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-max-attempts)`--max-attempts``option``5`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-max-attempts)`--max-attemptsoption5`
 
 Maximum number of connection attempts (1-20)
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-delay)`--delay``option``5`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-delay)`--delayoption5`
 
 Seconds to wait between attempts (1-30)
 
@@ -376,19 +376,19 @@ php artisan role:force-detach jdoe "Super Administrator" --reason="Offboarding"
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-user)`user``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-user)`userargument`
 
 Username or ID of the user. If omitted, a search prompt is shown.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-role)`role``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-role)`roleargument`
 
 Name of the role to detach. If omitted, a search prompt is shown.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-reason)`--reason``option`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-reason)`--reasonoption`
 
 Reason for the detachment, recorded in the audit log. Prompted for if omitted; required with `--force`.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force-2)`--force``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force-2)`--forceflag`
 
 Skip the confirmation prompt
 
@@ -498,11 +498,11 @@ It writes `storage/oauth-private.key` and `storage/oauth-public.key`. `db:rebuil
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force-3)`--force``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-force-3)`--forceflag`
 
 Overwrite keys that already exist
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-length)`--length``option`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-length)`--lengthoption`
 
 Length of the private key (4096)
 
@@ -581,15 +581,15 @@ php artisan make:changelog 2026-03-01 --date=2026-03-01 --title="Search Improvem
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-slug)`slug``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-slug)`slugargument`
 
 URL-safe identifier. Defaults to today’s date.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-date)`--date``option`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-date)`--dateoption`
 
 Authored date in `YYYY-MM-DD` format. Defaults to today.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-title)`--title``option`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-title)`--titleoption`
 
 Human-readable title. Defaults to “Month Year Release” when the slug is a date.
 
@@ -613,15 +613,15 @@ php artisan netid:update:test jdoe deactivate
 
 Options
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-netid)`netId``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-netid)`netIdargument`
 
 NetID to include in the message. Prompted for if omitted.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-action)`action``argument`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-action)`actionargument`
 
 Update action: `deactivate`, `deprovision` or `sechold`. A selector is shown if omitted.
 
-[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-via-queue)`--via-queue``flag`
+[#](https://laravel-starter.entapp.northwestern.edu/reference/commands/#prop-via-queue)`--via-queueflag`
 
 Send through the EventHub queue instead of directly to the HTTP webhook
 

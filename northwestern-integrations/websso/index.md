@@ -133,15 +133,15 @@ Setting `WEBSSO_API_KEY` (or using `WEBSSO_STRATEGY=forgerock-direct`) switches 
 
 Environment Variables
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-strategy)`WEBSSO_STRATEGY``apigee`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-strategy)`WEBSSO_STRATEGYapigee`
 
 SSO strategy (`apigee` or `forgerock-direct`)
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-url-base)`WEBSSO_URL_BASE``https://uat-nusso.it.northwestern.edu`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-url-base)`WEBSSO_URL_BASEhttps://uat-nusso.it.northwestern.edu`
 
 ForgeRock base URL
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-api-url-base)`WEBSSO_API_URL_BASE``https://northwestern-prod.apigee.net/agentless-websso`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-api-url-base)`WEBSSO_API_URL_BASEhttps://northwestern-prod.apigee.net/agentless-websso`
 
 Agentless WebSSO API URL (Apigee)
 
@@ -149,15 +149,15 @@ Agentless WebSSO API URL (Apigee)
 
 Apigee API key for agentless WebSSO
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-realm)`WEBSSO_REALM``northwestern`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-realm)`WEBSSO_REALMnorthwestern`
 
 WebSSO realm
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-cookie-name)`WEBSSO_COOKIE_NAME``nusso`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-websso-cookie-name)`WEBSSO_COOKIE_NAMEnusso`
 
 WebSSO session cookie name
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-duo-enabled)`DUO_ENABLED``false`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/#prop-duo-enabled)`DUO_ENABLEDfalse`
 
 Enable Duo MFA (sets auth tree to `ldap-and-duo`)
 

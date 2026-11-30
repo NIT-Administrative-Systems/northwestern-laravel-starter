@@ -169,18 +169,18 @@ Apigee API key for EventHub
 
 Shared secret for HMAC signature verification
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-header)`EVENT_HUB_HMAC_VERIFICATION_HEADER``X-HMAC-Signature`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-header)`EVENT_HUB_HMAC_VERIFICATION_HEADERX-HMAC-Signature`
 
 HTTP header containing the HMAC signature
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-algorithm-type-registration)`EVENT_HUB_HMAC_VERIFICATION_ALGORITHM_TYPE_REGISTRATION``HmacSHA256`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-algorithm-type-registration)`EVENT_HUB_HMAC_VERIFICATION_ALGORITHM_TYPE_REGISTRATIONHmacSHA256`
 
 Algorithm name sent to EventHub during registration
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-algorithm-type-php)`EVENT_HUB_HMAC_VERIFICATION_ALGORITHM_TYPE_PHP``sha256`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-hmac-verification-algorithm-type-php)`EVENT_HUB_HMAC_VERIFICATION_ALGORITHM_TYPE_PHPsha256`
 
 PHP `hash_hmac` algorithm name
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-mock-enabled)`EVENT_HUB_MOCK_ENABLED``true (local)`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/#prop-event-hub-mock-enabled)`EVENT_HUB_MOCK_ENABLEDtrue (local)`
 
 Enable mock mode for local development

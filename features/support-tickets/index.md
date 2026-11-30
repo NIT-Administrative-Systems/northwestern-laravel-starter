@@ -317,15 +317,15 @@ Bind it in `boot()`, not `register()`. `SupportServiceProvider` is listed after 
 
 The contact form uses tiered rate limiting (per-minute, per-hour, and per-day) to allow short bursts while preventing sustained abuse. All limits are per-user.
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-minute)`RATE_LIMIT_SUPPORT_CONTACT_PER_MINUTE``2`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-minute)`RATE_LIMIT_SUPPORT_CONTACT_PER_MINUTE2`
 
 Submissions per minute
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-hour)`RATE_LIMIT_SUPPORT_CONTACT_PER_HOUR``5`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-hour)`RATE_LIMIT_SUPPORT_CONTACT_PER_HOUR5`
 
 Submissions per hour
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-day)`RATE_LIMIT_SUPPORT_CONTACT_PER_DAY``10`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-rate-limit-support-contact-per-day)`RATE_LIMIT_SUPPORT_CONTACT_PER_DAY10`
 
 Submissions per day
 
@@ -337,7 +337,7 @@ The `support:contact` limiter is defined in `RateLimitingServiceProvider`, with 
 
 General
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-enabled)`SUPPORT_ENABLED``false`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-enabled)`SUPPORT_ENABLEDfalse`
 
 Enable the Contact Support page and the submission log
 
@@ -345,23 +345,23 @@ Enable the Contact Support page and the submission log
 
 User documentation linked from the Help menu; the link is hidden while empty. Independent of `SUPPORT_ENABLED`
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-limited-warning)`SUPPORT_LIMITED_WARNING``true (non-production)`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-limited-warning)`SUPPORT_LIMITED_WARNINGtrue (non-production)`
 
 Show limited support warning banner
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-driver)`SUPPORT_DRIVER``mail`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-driver)`SUPPORT_DRIVERmail`
 
 Gateway driver (`mail`, `team-dynamix`)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-mail-to)`SUPPORT_MAIL_TO``your-team@northwestern.edu`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-mail-to)`SUPPORT_MAIL_TOyour-team@northwestern.edu`
 
 Support team email address
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-reference-prefix)`SUPPORT_REFERENCE_PREFIX``SUP`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-reference-prefix)`SUPPORT_REFERENCE_PREFIXSUP`
 
 Reference prefix for mail gateway (e.g. `SUP-47`)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-ticket-retention-days)`SUPPORT_TICKET_RETENTION_DAYS``null (kept)`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-support-ticket-retention-days)`SUPPORT_TICKET_RETENTION_DAYSnull (kept)`
 
 Days to keep submitted tickets before pruning
 
@@ -391,22 +391,22 @@ TDClient application where services are managed (read by `config/team-dynamix.ph
 
 TDX group ID for ticket assignment (required for TDX driver)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-type)`TDX_TICKET_TYPE``Default`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-type)`TDX_TICKET_TYPEDefault`
 
 TDX ticket type name
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-form-type)`TDX_FORM_TYPE``NU Base Service Request`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-form-type)`TDX_FORM_TYPENU Base Service Request`
 
 TDX form type name
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-status)`TDX_TICKET_STATUS``New`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-status)`TDX_TICKET_STATUSNew`
 
 TDX ticket status name
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-priority)`TDX_TICKET_PRIORITY``Low (P4)`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-priority)`TDX_TICKET_PRIORITYLow (P4)`
 
 TDX ticket priority name
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-service)`TDX_SERVICE``APP_NAME`
+[#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-service)`TDX_SERVICEAPP_NAME`
 
 TDX service name (defaults to application name)

@@ -405,19 +405,19 @@ Authentication uses layered rate limits to prevent brute force attacks and abuse
 
 Rate Limits
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-request-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_REQUEST_PER_MINUTE``5`
+[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-request-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_REQUEST_PER_MINUTE5`
 
 Code request attempts per minute (per IP)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-request-per-email-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_REQUEST_PER_EMAIL_PER_MINUTE``3`
+[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-request-per-email-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_REQUEST_PER_EMAIL_PER_MINUTE3`
 
 Code request attempts per minute (per email)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-verify-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_VERIFY_PER_MINUTE``10`
+[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-verify-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_VERIFY_PER_MINUTE10`
 
 Code verification attempts per minute (per IP)
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-verify-per-challenge-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_VERIFY_PER_CHALLENGE_PER_MINUTE``5`
+[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-login-code-verify-per-challenge-per-minute)`RATE_LIMIT_AUTH_LOGIN_CODE_VERIFY_PER_CHALLENGE_PER_MINUTE5`
 
 Code verification attempts per minute (per challenge)
 
@@ -425,7 +425,7 @@ Code verification attempts per minute (per challenge)
 
 Rate Limits
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-impersonate-per-minute)`RATE_LIMIT_AUTH_IMPERSONATE_PER_MINUTE``10`
+[#](https://laravel-starter.entapp.northwestern.edu/features/authentication/#prop-rate-limit-auth-impersonate-per-minute)`RATE_LIMIT_AUTH_IMPERSONATE_PER_MINUTE10`
 
 Impersonation actions per minute
 

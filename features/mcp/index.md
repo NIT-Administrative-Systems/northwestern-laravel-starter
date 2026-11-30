@@ -14,7 +14,7 @@ While `MCP_ENABLED` is `false`, the server, its discovery documents and client r
 
 Settings
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-enabled)`MCP_ENABLED``false`
+[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-enabled)`MCP_ENABLEDfalse`
 
 Turns the MCP server on
 
@@ -22,15 +22,15 @@ Turns the MCP server on
 
 URI schemes desktop clients may redirect to after sign-in, comma-separated. Most clients don’t need one; see below
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-client-metadata-urls)`MCP_CLIENT_METADATA_URLS``the four below`
+[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-client-metadata-urls)`MCP_CLIENT_METADATA_URLSthe four below`
 
 Client metadata documents the server trusts to name a client, comma-separated URLs. Empty to have every client register itself
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-registrations-per-hour)`MCP_REGISTRATIONS_PER_HOUR``20`
+[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-registrations-per-hour)`MCP_REGISTRATIONS_PER_HOUR20`
 
 Client registrations allowed per IP address per hour
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-tool-calls-per-minute)`MCP_TOOL_CALLS_PER_MINUTE``60`
+[#](https://laravel-starter.entapp.northwestern.edu/features/mcp/#prop-mcp-tool-calls-per-minute)`MCP_TOOL_CALLS_PER_MINUTE60`
 
 Tool calls allowed per person per minute
 

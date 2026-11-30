@@ -141,6 +141,8 @@ Media typeapplication/json
 > > >
 > > > **role_type**
 > > >
+> > > Included when the role_type relationship is loaded.
+> > >
 > > > One of:
 > > >
 > > > **object**

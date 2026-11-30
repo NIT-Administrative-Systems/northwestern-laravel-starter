@@ -196,7 +196,7 @@ The `DirectorySearchCheck` class provides a [Spatie Health](https://spatie.be/do
 
 ## Environment Variables
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/directory-search/#prop-directory-search-url)`DIRECTORY_SEARCH_URL``https://northwestern-prod.apigee.net/directory-search`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/directory-search/#prop-directory-search-url)`DIRECTORY_SEARCH_URLhttps://northwestern-prod.apigee.net/directory-search`
 
 Directory Search API base URL
 
@@ -204,6 +204,6 @@ Directory Search API base URL
 
 Apigee API key for Directory Search
 
-[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/directory-search/#prop-directory-search-health-check-netid)`DIRECTORY_SEARCH_HEALTH_CHECK_NETID``swd2981`
+[#](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/directory-search/#prop-directory-search-health-check-netid)`DIRECTORY_SEARCH_HEALTH_CHECK_NETIDswd2981`
 
 NetID used for health check lookups

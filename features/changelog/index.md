@@ -146,11 +146,11 @@ The changelog is public and does not require authentication. Its pages render on
 
 ### Environment Variables
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/changelog/#prop-changelog-enabled)`CHANGELOG_ENABLED``false`
+[#](https://laravel-starter.entapp.northwestern.edu/features/changelog/#prop-changelog-enabled)`CHANGELOG_ENABLEDfalse`
 
 Enable changelog routes and navigation
 
-[#](https://laravel-starter.entapp.northwestern.edu/features/changelog/#prop-jira-url)`JIRA_URL``https://nuitadminsystems.atlassian.net`
+[#](https://laravel-starter.entapp.northwestern.edu/features/changelog/#prop-jira-url)`JIRA_URLhttps://nuitadminsystems.atlassian.net`
 
 Base URL of your Jira instance
 
