@@ -125,7 +125,7 @@ jobs:
 
       - name: 🛡️ zizmor Security Audit
         # --format github emits workflow commands, so findings annotate the workflow files.
-        run: pipx run zizmor==1.32.0 --no-online-audits --no-progress --format github .github/workflows/ .github/actions/
+        run: pipx run zizmor==1.33.1 --no-online-audits --no-progress --format github .github/workflows/ .github/actions/
 
 #  validate-infrastructure:
 #    name: 🏗️ Validate Infrastructure
@@ -143,7 +143,7 @@ jobs:
 #      - name: 🌱 Setup OpenTofu
 #        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
 #        with:
-#          tofu_version: 1.13.9
+#          tofu_version: 1.13.10
 #
 #      - name: ⚙️ Configure Environment Variables
 #        run: |
@@ -504,7 +504,7 @@ jobs:
     # tests that upload files exercise real signed URLs and CORS.
     services:
       s3:
-        image: rustfs/rustfs:1.0.0@sha256:8cc9801755448b71a786705ce76692c77e14936cccd87cf2fc31842e58f4d1ff
+        image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
         ports:
           - 9000:9000
         env:
