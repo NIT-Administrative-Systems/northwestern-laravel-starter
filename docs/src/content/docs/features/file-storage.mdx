@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-The starter keeps files on Laravel's `s3` disk. `FILESYSTEM_DISK` picks the default disk, and `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` picks where Livewire holds an upload until the form saves it. Both default to `s3`. Deployed environments point the `AWS_*` variables at an S3 bucket; see [Environment Variables](/reference/environment-variables/#database-and-storage).
+The starter keeps files on the default disk, which `FILESYSTEM_DISK` sets, and `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` picks where Livewire holds an upload until the form saves it. Both default to `s3`. Deployed environments point the `AWS_*` variables at an S3 bucket; see [Environment Variables](/reference/environment-variables/#database-and-storage).
 
 Locally, you don't need object storage to install the starter or sign in. You need it when you upload a file, such as a CSV of people to add to a role, or export a table. Run [RustFS](#rustfs), an S3-compatible server, or keep files on the [local disk](#local-disk).
 
 ## RustFS
 
-Laravel Herd Pro runs RustFS as a service. Add it under **Settings → Services** using the version in `herd.yml` (RustFS 1.0.0).
+Laravel Herd Pro runs RustFS as a service, and `herd init` installs it from `herd.yml` (RustFS 1.0.4).
 
 <Steps>
     1. **Create a bucket**
@@ -57,7 +57,7 @@ Herd's **Internal API Port** (Settings → General) defaults to `9001`, the same
 </Aside>
 
 <Aside type="note">
-Herd's RustFS `1.0.0` service, which `herd.yml` requests, is currently only published for Apple silicon. On an Intel Mac, install the RustFS version Herd offers and change the `version` in your local `herd.yml`.
+If Herd no longer offers the version `herd.yml` requests, `herd init` stops with `Service rustfs with version … not found`. `herd services:versions rustfs` lists the versions Herd offers; change `version` in `herd.yml` to one of them.
 </Aside>
 
 ## Local Disk
@@ -72,8 +72,4 @@ LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=local
 
 Files are then kept in `storage/app/private`. Livewire sends uploads to the application's own upload endpoint instead of to a bucket, so there is no CORS rule to set. The local disk has `serve` enabled, so `Storage::temporaryUrl()` returns a signed `/storage/...` link that the application serves itself.
 
-Table exports follow the default disk too, and `php artisan config:validate` checks the `s3` disk only when it is the default.
-
-<Aside type="caution" title="Wildcard photos still use the s3 disk">
-With `WILDCARD_PHOTO_SYNC_ENABLED` on, Wildcard photos are written to the `s3` disk by name, so photo sync needs RustFS.
-</Aside>
+Table exports and [Wildcard photos](/northwestern-integrations/wildcard-photos/) follow the default disk too, and `php artisan config:validate` checks the `s3` disk only when it is the default.

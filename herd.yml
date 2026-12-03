@@ -10,5 +10,5 @@ services:
     version: 7.0.0
     port: "${REDIS_PORT}"
   rustfs:
-    version: 1.0.0
-    port: "${AWS_ENDPOINT}"
+    version: 1.0.4
+    port: "9000"
