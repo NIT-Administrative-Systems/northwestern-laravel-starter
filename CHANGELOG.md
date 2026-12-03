@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Changed
 
+- Table exports are written to the default disk (`FILESYSTEM_DISK`) instead of always to `s3`, and `config:validate` checks S3 only when it is the default disk.
 - The installation guide no longer requires RustFS. Step 2 offers Herd Pro or PostgreSQL and Redis run another way, and the RustFS bucket, CORS rule and `AWS_*` settings move to a new File Storage page, which also covers the local disk.
 
 ## [v3.5.0] - 2026-11-30

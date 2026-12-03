@@ -177,7 +177,7 @@ To ensure your environment is correctly configured, run:
 php artisan config:validate
 ```
 
-If any issues are detected, the command will output error messages to help you resolve them. The **S3 Storage** check fails until you set up RustFS; see [File Storage](/features/file-storage/).
+If any issues are detected, the command will output error messages to help you resolve them. The **S3 Storage** check runs only while `FILESYSTEM_DISK` is `s3`, and fails until you set up RustFS; see [File Storage](/features/file-storage/).
 
 ### 7. Database Scaffolding
 

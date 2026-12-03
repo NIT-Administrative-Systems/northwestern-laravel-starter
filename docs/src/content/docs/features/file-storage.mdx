@@ -72,6 +72,8 @@ LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK=local
 
 Files are then kept in `storage/app/private`. Livewire sends uploads to the application's own upload endpoint instead of to a bucket, so there is no CORS rule to set. The local disk has `serve` enabled, so `Storage::temporaryUrl()` returns a signed `/storage/...` link that the application serves itself.
 
-<Aside type="caution" title="Some features still use the s3 disk">
-Table exports (`ExportAction`, configured in `FilamentServiceProvider`) and Wildcard photos (when `WILDCARD_PHOTO_SYNC_ENABLED` is on) write to the `s3` disk by name, so they fail without RustFS. `php artisan config:validate` also checks the `s3` disk, and reports **S3 Storage** as failed.
+Table exports follow the default disk too, and `php artisan config:validate` checks the `s3` disk only when it is the default.
+
+<Aside type="caution" title="Wildcard photos still use the s3 disk">
+With `WILDCARD_PHOTO_SYNC_ENABLED` on, Wildcard photos are written to the `s3` disk by name, so photo sync needs RustFS.
 </Aside>

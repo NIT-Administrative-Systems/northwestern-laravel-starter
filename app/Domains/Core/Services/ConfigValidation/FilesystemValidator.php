@@ -10,7 +10,8 @@ use Northwestern\SysDev\Chassis\Contracts\ConfigValidator;
 use Throwable;
 
 /**
- * Validates the S3 filesystem connection is configured and accessible.
+ * Validates the S3 filesystem connection is configured and accessible,
+ * when S3 is the default disk.
  */
 #[ValidatesConfig(description: 'S3 Storage')]
 class FilesystemValidator implements ConfigValidator
@@ -19,7 +20,7 @@ class FilesystemValidator implements ConfigValidator
 
     public function shouldRun(): bool
     {
-        return true;
+        return config('filesystems.default') === 's3';
     }
 
     public function validate(): bool
