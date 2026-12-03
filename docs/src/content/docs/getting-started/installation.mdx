@@ -41,9 +41,9 @@ The application needs PostgreSQL 16 or later and Redis 7 or later running before
   </TabItem>
 
   <TabItem label="Your own services">
-    Run PostgreSQL and Redis however you like: Homebrew, Docker, or alongside
-    the free version of Herd. Once you copy `.env.example` to `.env` in step 4,
-    set the connection values there:
+    Run PostgreSQL and Redis however you like, such as with Homebrew or Docker.
+    Once you copy `.env.example` to `.env` in step 4, set the connection values
+    there:
 
     ```bash
     # .env
@@ -58,9 +58,6 @@ The application needs PostgreSQL 16 or later and Redis 7 or later running before
 
     For file uploads, run RustFS as [File Storage](/features/file-storage/#rustfs)
     describes, or set the [local disk](/features/file-storage/#local-disk).
-
-    `herd init` installs services, which needs Herd Pro. With the free version,
-    run `herd link --secure --isolate=8.5` in step 4 instead.
 
   </TabItem>
 </Tabs>
@@ -110,8 +107,8 @@ your_project_name_test    # PHPUnit test database
 ### 4. Install Dependencies
 
 ```bash
-herd init    # If using Laravel Herd Pro
-herd secure  # If using Laravel Herd Pro
+herd init    # If using Laravel Herd
+herd secure  # If using Laravel Herd
 
 composer install
 cp .env.example .env
