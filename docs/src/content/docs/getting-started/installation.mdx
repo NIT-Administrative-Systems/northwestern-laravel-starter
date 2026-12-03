@@ -71,8 +71,8 @@ your_project_name_test    # PHPUnit test database
 
 <Aside type="note" title="Where files are stored">
     The default settings store uploaded and exported files in RustFS, and those
-    fail until it is running. Set the local disk instead to skip RustFS; see
-    [File Storage](/features/file-storage/).
+    fail until it is running and has a bucket. Set the local disk instead to
+    skip RustFS; see [File Storage](/features/file-storage/).
 </Aside>
 
 ### 3. Update Configuration Files
@@ -108,8 +108,7 @@ your_project_name_test    # PHPUnit test database
 ### 4. Install Dependencies
 
 ```bash
-herd init    # If using Laravel Herd
-herd secure  # If using Laravel Herd
+herd init # If using Laravel Herd
 
 composer install
 cp .env.example .env
@@ -178,7 +177,7 @@ To ensure your environment is correctly configured, run:
 php artisan config:validate
 ```
 
-If any issues are detected, the command will output error messages to help you resolve them. The **S3 Storage** check runs only while `FILESYSTEM_DISK` is `s3`, and fails until you set up RustFS; see [File Storage](/features/file-storage/).
+If any issues are detected, the command will output error messages to help you resolve them. The **S3 Storage** check runs only while `FILESYSTEM_DISK` is `s3`, and fails until RustFS is running and its bucket exists; see [File Storage](/features/file-storage/).
 
 ### 7. Database Scaffolding
 
