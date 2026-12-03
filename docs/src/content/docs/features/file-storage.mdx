@@ -9,7 +9,7 @@ import { Aside, Steps } from "@astrojs/starlight/components";
 
 The starter keeps files on the default disk, which `FILESYSTEM_DISK` sets, and `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` picks where Livewire holds an upload until the form saves it. Both default to `s3`. Deployed environments point the `AWS_*` variables at an S3 bucket; see [Environment Variables](/reference/environment-variables/#database-and-storage).
 
-Locally, you don't need object storage to install the starter or sign in. You need it when you upload a file, such as a CSV of people to add to a role, or export a table. Run [RustFS](#rustfs), an S3-compatible server, or keep files on the [local disk](#local-disk).
+Locally, either works. [RustFS](#rustfs) is an S3-compatible server that matches deployed environments; with the default `s3` settings, uploads such as a CSV of people to add to a role, table exports and Wildcard photos fail until it is running. The [local disk](#local-disk) needs nothing else running.
 
 ## RustFS
 

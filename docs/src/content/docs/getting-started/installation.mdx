@@ -69,9 +69,10 @@ your_project_name_local   # Primary application database
 your_project_name_test    # PHPUnit test database
 ```
 
-<Aside type="note" title="File uploads need object storage">
-    You can install the starter and sign in without it. Uploads fail until you
-    set up RustFS or the local disk; see [File Storage](/features/file-storage/).
+<Aside type="note" title="Where files are stored">
+    The default settings store uploaded and exported files in RustFS, and those
+    fail until it is running. Set the local disk instead to skip RustFS; see
+    [File Storage](/features/file-storage/).
 </Aside>
 
 ### 3. Update Configuration Files
