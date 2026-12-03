@@ -55,7 +55,7 @@ Laravel's own configuration files read many more variables than this page lists:
 | `REDIS_HOST`                          | `127.0.0.1` | Redis host                                                                                                                          |
 | `REDIS_PASSWORD`                      | `null`      | Redis password                                                                                                                      |
 | `REDIS_PORT`                          | `6379`      | Redis port                                                                                                                          |
-| `FILESYSTEM_DISK`                     | `s3`        | Default filesystem disk. Set `local` to work without object storage                                                                 |
+| `FILESYSTEM_DISK`                     | `s3`        | Default filesystem disk. Set `local` to work without object storage; see [File Storage](/features/file-storage/)                    |
 | `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` | `s3`        | Disk where Livewire keeps an upload until the form saves it. Set `local` together with `FILESYSTEM_DISK`                            |
 | `AWS_ACCESS_KEY_ID`                   | `null`      | S3 access key. Also used by SES mail and the SQS and DynamoDB drivers                                                               |
 | `AWS_SECRET_ACCESS_KEY`               | `null`      | S3 secret key                                                                                                                       |

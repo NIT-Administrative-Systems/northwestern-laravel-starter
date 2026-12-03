@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` sets the disk where Livewire holds an upload until the form saves it, which `config/livewire.php` had fixed to `s3`. It still defaults to `s3`. Set it and `FILESYSTEM_DISK` to `local` to upload files without RustFS; `.env.example` lists both.
 
+### Changed
+
+- The installation guide no longer requires RustFS. Step 2 offers Herd Pro or PostgreSQL and Redis run another way, and the RustFS bucket, CORS rule and `AWS_*` settings move to a new File Storage page, which also covers the local disk.
+
 ## [v3.5.0] - 2026-11-30
 
 ### Changed
