@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` sets the disk where Livewire holds an upload until the form saves it, which `config/livewire.php` had fixed to `s3`. It still defaults to `s3`. Set it and `FILESYSTEM_DISK` to `local` to upload files without RustFS; `.env.example` lists both.
+
 ## [v3.5.0] - 2026-11-30
 
 ### Changed

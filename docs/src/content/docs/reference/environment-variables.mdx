@@ -43,30 +43,31 @@ Laravel's own configuration files read many more variables than this page lists:
 
 ## Database and storage
 
-| Variable                          | Default     | Description                                                                                                                         |
-| --------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `DB_CONNECTION`                   | `pgsql`     | Default database connection                                                                                                         |
-| `DB_HOST`                         | `127.0.0.1` | PostgreSQL host                                                                                                                     |
-| `DB_PORT`                         | `5432`      | PostgreSQL port                                                                                                                     |
-| `DB_DATABASE`                     | `null`      | Database name                                                                                                                       |
-| `DB_USERNAME`                     | `root`      | Database user                                                                                                                       |
-| `DB_PASSWORD`                     | `''`        | Database password                                                                                                                   |
-| `DB_PHPUNIT_DATABASE`             | `null`      | Separate database for the `phpunit` connection, which `phpunit.xml` selects, so tests never touch the main database                 |
-| `REDIS_HOST`                      | `127.0.0.1` | Redis host                                                                                                                          |
-| `REDIS_PASSWORD`                  | `null`      | Redis password                                                                                                                      |
-| `REDIS_PORT`                      | `6379`      | Redis port                                                                                                                          |
-| `FILESYSTEM_DISK`                 | `s3`        | Default filesystem disk                                                                                                             |
-| `AWS_ACCESS_KEY_ID`               | `null`      | S3 access key. Also used by SES mail and the SQS and DynamoDB drivers                                                               |
-| `AWS_SECRET_ACCESS_KEY`           | `null`      | S3 secret key                                                                                                                       |
-| `AWS_DEFAULT_REGION`              | `null`      | S3 region                                                                                                                           |
-| `AWS_BUCKET`                      | `null`      | S3 bucket name                                                                                                                      |
-| `AWS_URL`                         | `null`      | Public URL of the bucket                                                                                                            |
-| `AWS_ENDPOINT`                    | `null`      | Custom S3 endpoint, such as a local RustFS server                                                                                   |
-| `AWS_USE_PATH_STYLE_ENDPOINT`     | `false`     | Use path-style bucket URLs. Required for RustFS                                                                                     |
-| `AWS_BUCKET_KMS_KEY_ARN`          | `null`      | KMS key for server-side encryption. When set, uploads are encrypted with it                                                         |
-| `AWS_BUCKET_ENCRYPTION_ALGORITHM` | `aws:kms`   | Server-side encryption algorithm, used only when `AWS_BUCKET_KMS_KEY_ARN` is set                                                    |
-| `AWS_SSL_VERIFY`                  | `true`      | Verify the S3 endpoint's TLS certificate                                                                                            |
-| `S3_STREAM_READS`                 | `true`      | Stream S3 reads instead of loading whole files into memory. `.env.example` sets `false`; see its comment for the local HTTPS caveat |
+| Variable                              | Default     | Description                                                                                                                         |
+| ------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `DB_CONNECTION`                       | `pgsql`     | Default database connection                                                                                                         |
+| `DB_HOST`                             | `127.0.0.1` | PostgreSQL host                                                                                                                     |
+| `DB_PORT`                             | `5432`      | PostgreSQL port                                                                                                                     |
+| `DB_DATABASE`                         | `null`      | Database name                                                                                                                       |
+| `DB_USERNAME`                         | `root`      | Database user                                                                                                                       |
+| `DB_PASSWORD`                         | `''`        | Database password                                                                                                                   |
+| `DB_PHPUNIT_DATABASE`                 | `null`      | Separate database for the `phpunit` connection, which `phpunit.xml` selects, so tests never touch the main database                 |
+| `REDIS_HOST`                          | `127.0.0.1` | Redis host                                                                                                                          |
+| `REDIS_PASSWORD`                      | `null`      | Redis password                                                                                                                      |
+| `REDIS_PORT`                          | `6379`      | Redis port                                                                                                                          |
+| `FILESYSTEM_DISK`                     | `s3`        | Default filesystem disk. Set `local` to work without object storage                                                                 |
+| `LIVEWIRE_TEMPORARY_FILE_UPLOAD_DISK` | `s3`        | Disk where Livewire keeps an upload until the form saves it. Set `local` together with `FILESYSTEM_DISK`                            |
+| `AWS_ACCESS_KEY_ID`                   | `null`      | S3 access key. Also used by SES mail and the SQS and DynamoDB drivers                                                               |
+| `AWS_SECRET_ACCESS_KEY`               | `null`      | S3 secret key                                                                                                                       |
+| `AWS_DEFAULT_REGION`                  | `null`      | S3 region                                                                                                                           |
+| `AWS_BUCKET`                          | `null`      | S3 bucket name                                                                                                                      |
+| `AWS_URL`                             | `null`      | Public URL of the bucket                                                                                                            |
+| `AWS_ENDPOINT`                        | `null`      | Custom S3 endpoint, such as a local RustFS server                                                                                   |
+| `AWS_USE_PATH_STYLE_ENDPOINT`         | `false`     | Use path-style bucket URLs. Required for RustFS                                                                                     |
+| `AWS_BUCKET_KMS_KEY_ARN`              | `null`      | KMS key for server-side encryption. When set, uploads are encrypted with it                                                         |
+| `AWS_BUCKET_ENCRYPTION_ALGORITHM`     | `aws:kms`   | Server-side encryption algorithm, used only when `AWS_BUCKET_KMS_KEY_ARN` is set                                                    |
+| `AWS_SSL_VERIFY`                      | `true`      | Verify the S3 endpoint's TLS certificate                                                                                            |
+| `S3_STREAM_READS`                     | `true`      | Stream S3 reads instead of loading whole files into memory. `.env.example` sets `false`; see its comment for the local HTTPS caveat |
 
 ## Sessions, cache, queues and broadcasting
 
