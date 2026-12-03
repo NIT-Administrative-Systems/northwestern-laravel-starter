@@ -34,6 +34,7 @@ Start with Getting Started to create an application, then Building Your Applicat
 - [API Operations](https://laravel-starter.entapp.northwestern.edu/features/api-operations/index.md): Keeping the API's credentials healthy in a deployed application, from signing keys to cleanup, and the refusals that protect them
 - [MCP Server](https://laravel-starter.entapp.northwestern.edu/features/mcp/index.md): An MCP server that AI clients such as Claude and VS Code connect to as the person using them, through OAuth
 - [Database Snapshots](https://laravel-starter.entapp.northwestern.edu/features/database-snapshots/index.md): Using database snapshots to quickly restore state during development
+- [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/index.md): Where uploaded and generated files are kept, with RustFS or the local disk for local development
 - [Health Checks](https://laravel-starter.entapp.northwestern.edu/features/health-checks/index.md): Monitoring application health and receiving alerts when services fail
 - [Announcements](https://laravel-starter.entapp.northwestern.edu/features/announcements/index.md): Messages from administrators shown in a banner across the application and on an Announcements page
 - [Support Tickets](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/index.md): Contact form with pluggable gateway architecture and automatic email fallback
@@ -46,7 +47,7 @@ Start with Getting Started to create an application, then Building Your Applicat
 - [Directory Search](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/directory-search/index.md): User provisioning and profile synchronization via Northwestern's LDAP Directory Search API
 - [WebSSO / Entra ID](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/websso/index.md): Single sign-on authentication via Microsoft Entra ID or Online Passport (agentless WebSSO), auto-detected from credentials
 - [EventHub](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/eventhub/index.md): Consume event messages from Northwestern's EventHub enterprise messaging platform
-- [Wildcard Photos](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/wildcard-photos/index.md): Sync Northwestern Wildcard ID card photos from Directory Search to S3
+- [Wildcard Photos](https://laravel-starter.entapp.northwestern.edu/northwestern-integrations/wildcard-photos/index.md): Sync Northwestern Wildcard ID card photos from Directory Search to file storage
 
 ## Guides
 

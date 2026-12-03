@@ -1,6 +1,6 @@
 # Wildcard Photos
 
-The Wildcard Photos integration downloads a user’s Northwestern Wildcard ID card photo from the Directory Search API and stores it in S3. Photos are served to the application via time-limited presigned URLs.
+The Wildcard Photos integration downloads a user’s Northwestern Wildcard ID card photo from the Directory Search API and stores it on the default disk ([File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/)). Photos are served to the application via time-limited signed URLs.
 
 This feature is disabled by default and can be enabled with a single environment variable.
 
@@ -14,13 +14,13 @@ This feature is disabled by default and can be enabled with a single environment
 
    The job calls `DirectorySearch::lookupByNetId()` with 3 retries and 100ms delay. The `jpegPhoto` attribute in the LDAP response contains the base64-encoded photo.
 
-3. **S3 storage**
+3. **Storage**
 
-   The decoded photo is written to `wildcard-photos/{netid}.jpg` on the `s3` disk. The user record is updated with the `wildcard_photo_s3_key` and `wildcard_photo_last_synced_at` timestamp. If the lookup fails, no photo is found, or the upload fails, the existing key and timestamp are left unchanged.
+   The decoded photo is written to `wildcard-photos/{netid}.jpg` on the default disk. The user record is updated with the `wildcard_photo_s3_key` and `wildcard_photo_last_synced_at` timestamp. If the lookup fails, no photo is found, or the upload fails, the existing key and timestamp are left unchanged.
 
 4. **Serving photos**
 
-   The photo is the user’s Filament avatar: `User::getFilamentAvatarUrl()` returns the photo route. `WildcardPhotoController` generates a 30-minute presigned S3 URL and returns a redirect response. If no photo is stored, or the viewer fails the `view` gate, it redirects to the default profile image instead.
+   The photo is the user’s Filament avatar: `User::getFilamentAvatarUrl()` returns the photo route. `WildcardPhotoController` generates a 30-minute signed URL on the same disk and returns a redirect response. If no photo is stored, or the viewer fails the `view` gate, it redirects to the default profile image instead.
 
 ***
 
@@ -28,7 +28,7 @@ This feature is disabled by default and can be enabled with a single environment
 
 The photo endpoint requires authentication and checks `Gate::allows('view', $user)` before returning the photo URL. This ensures users can only access photos they are authorized to see.
 
-The response includes `Cache-Control: private, max-age=1800` (30 minutes) to match the presigned URL lifetime.
+The response includes `Cache-Control: private, max-age=1800` (30 minutes) to match the signed URL’s lifetime.
 
 ***
 
@@ -52,4 +52,4 @@ When disabled, the photo route is not registered and the `DownloadWildcardPhotoJ
 
 > **Note**
 >
-> The S3 bucket must support presigned URLs. The standard Laravel S3 filesystem configuration is used. No additional S3 setup is required beyond the standard `AWS_*` environment variables.
+> Photos use the default disk’s temporary URLs: presigned URLs on `s3`, or links the application serves itself on `local`. Neither needs setup beyond [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/).

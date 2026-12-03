@@ -19,49 +19,42 @@ git commit -m "chore: initial commit from Northwestern Laravel Starter"
 
 ### 2. Provision Required Services
 
-The application expects specific services to exist before you can begin local development:
+The application needs PostgreSQL 16 or later and Redis 7 or later running before you can begin local development.
 
-> **Start the services first**
+**Herd Pro**
+
+`herd init` in step 4 installs and starts the services `herd.yml` lists (PostgreSQL 16, Redis 7.0.0 and RustFS 1.0.4), reusing any already running, and links the site to them. There is nothing to add by hand first.
+
+RustFS stores uploaded files. Its bucket and CORS rule are on [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/#rustfs), and can wait until you need uploads.
+
+**Your own services**
+
+Run PostgreSQL and Redis however you like, such as with Homebrew or Docker. Once you copy `.env.example` to `.env` in step 4, set the connection values there:
+
+.env
+
+```bash
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_USERNAME=root
+DB_PASSWORD=
+REDIS_HOST=127.0.0.1
+REDIS_PASSWORD=null
+REDIS_PORT=6379
+```
+
+For file uploads, run RustFS as [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/#rustfs) describes, or set the [local disk](https://laravel-starter.entapp.northwestern.edu/features/file-storage/#local-disk).
+
+Then create the two databases the application uses:
+
+```text
+your_project_name_local   # Primary application database
+your_project_name_test    # PHPUnit test database
+```
+
+> **Where files are stored**
 >
-> PostgreSQL, Redis and RustFS must be running before you create the databases and bucket. In Laravel Herd Pro, add them under **Settings → Services** using the versions in `herd.yml` (PostgreSQL 16, Redis 7.0.0, RustFS 1.0.0). `herd init` in step 4 then links the site to them.
-
-1. **Create Databases**
-
-   Create the two databases required by the application:
-
-   ```text
-   your_project_name_local   # Primary application database
-   your_project_name_test    # PHPUnit test database
-   ```
-
-2. **Create RustFS Bucket**
-
-   Create a bucket for local object storage in the RustFS console (`http://localhost:9001` in Herd, signing in as `herd` / `secretkey`):
-
-   ```text
-   your-project-name
-   ```
-
-   Then open the bucket’s settings, edit **Bucket CORS**, and save the default rule. Livewire uploads files directly from the browser to the bucket, and RustFS sends no CORS headers until a rule exists.
-
-   With **Serve over HTTPS** enabled in Herd’s RustFS service settings, the S3 API is available at `https://rustfs.herd.<tld>` on macOS and `https://rustfs-9000.herd.<tld>` on Windows, where `<tld>` is your Herd TLD.
-
-   You can also create the bucket and its CORS rule from the command line with the RustFS CLI, [`rc`](https://github.com/rustfs/cli) (`brew install rustfs/tap/rc` on macOS):
-
-   ```bash
-   rc alias set local https://rustfs.herd.test herd secretkey
-   rc bucket create local/your-project-name
-   echo '{"CORSRules":[{"AllowedOrigins":["*"],"AllowedMethods":["GET","PUT","POST","DELETE","HEAD"],"AllowedHeaders":["*"],"ExposeHeaders":["ETag"]}]}' \
-       | rc bucket cors set local/your-project-name -
-   ```
-
-   > **Windows**
-   >
-   > Herd’s **Internal API Port** (Settings → General) defaults to `9001`, the same port as the RustFS console. Change it to another port, such as `9009`, before starting RustFS, or the `herd` CLI can fail with access denied errors.
-
-   > **Note**
-   >
-   > Herd’s RustFS `1.0.0` service, which `herd.yml` requests, is currently only published for Apple silicon. On an Intel Mac, install the RustFS version Herd offers and change the `version` in your local `herd.yml`.
+> The default settings store uploaded and exported files in RustFS, and those fail until it is running and has a bucket. Set the local disk instead to skip RustFS; see [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/).
 
 ### 3. Update Configuration Files
 
@@ -76,12 +69,7 @@ The application expects specific services to exist before you can begin local de
    APP_URL=https://your-project-name.test
    DB_DATABASE=your_project_name_local
    DB_PHPUNIT_DATABASE=your_project_name_test
-   AWS_URL=https://rustfs.herd.test/your-project-name
-   AWS_ENDPOINT=https://rustfs.herd.test
-   AWS_BUCKET=your-project-name
    ```
-
-   Replace `test` in `AWS_URL` and `AWS_ENDPOINT` with your Herd TLD (use `rustfs-9000.herd.<tld>` on Windows). `AWS_URL` ends with the bucket name.
 
    Commit these changes to your repository as the base configuration for other developers.
 
@@ -99,8 +87,7 @@ The application expects specific services to exist before you can begin local de
 ### 4. Install Dependencies
 
 ```bash
-herd init    # If using Laravel Herd
-herd secure  # If using Laravel Herd
+herd init # If using Laravel Herd
 
 
 composer install
@@ -170,7 +157,7 @@ To ensure your environment is correctly configured, run:
 php artisan config:validate
 ```
 
-If any issues are detected, the command will output error messages to help you resolve them.
+If any issues are detected, the command will output error messages to help you resolve them. The **S3 Storage** check runs only while `FILESYSTEM_DISK` is `s3`, and fails until RustFS is running and its bucket exists; see [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/).
 
 ### 7. Database Scaffolding
 

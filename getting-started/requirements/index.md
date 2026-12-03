@@ -7,7 +7,7 @@
 * **pnpm**: `12.x` (CI’s version; `package.json` accepts `11.0+`)
 * **PostgreSQL**: `16+`
 * **Redis**: `7+`, for the queue (`QUEUE_CONNECTION=redis`), which `php artisan db:rebuild` also clears
-* **S3-compatible object storage**: the default filesystem disk and Livewire’s temporary uploads both use `s3` (RustFS locally)
+* **S3-compatible object storage**: the default filesystem disk and Livewire’s temporary uploads both use `s3`. Locally it is optional: use RustFS or the local disk, as [File Storage](https://laravel-starter.entapp.northwestern.edu/features/file-storage/) describes
 
 ### PHP Extensions
 
@@ -55,7 +55,7 @@ Laravel Valet
 
 **Alternative**
 
-[Laravel Valet](https://laravel.com/docs/valet) is a lightweight macOS environment requiring manual installation of PHP, PostgreSQL, Redis, S3-compatible storage, and other dependencies.
+[Laravel Valet](https://laravel.com/docs/valet) is a lightweight macOS environment requiring manual installation of PHP, PostgreSQL, Redis, and other dependencies.
 
 Suitable as an alternative if you cannot use Laravel Herd.
 
