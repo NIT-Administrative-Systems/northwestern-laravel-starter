@@ -83,7 +83,7 @@ class FilamentServiceProvider extends ServiceProvider
                 ->label('Export')
                 ->icon(Heroicon::OutlinedArrowDownTray)
                 ->color('gray')
-                ->fileDisk('s3')
+                ->fileDisk(fn (): string => config()->string('filesystems.default'))
                 ->formats([ExportFormat::Csv])
         );
     }

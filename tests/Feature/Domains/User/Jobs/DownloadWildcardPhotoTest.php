@@ -54,7 +54,7 @@ final class DownloadWildcardPhotoTest extends TestCase
     {
         $user = User::factory()->create();
 
-        Storage::fake('s3');
+        Storage::fake();
 
         $directorySearch = $this->createMock(DirectorySearch::class);
 
@@ -66,7 +66,7 @@ final class DownloadWildcardPhotoTest extends TestCase
         $job = new DownloadWildcardPhotoJob($user);
         $job->handle($directorySearch);
 
-        Storage::disk('s3')->assertMissing("wildcard-photos/{$user->username}.jpg");
+        Storage::disk()->assertMissing("wildcard-photos/{$user->username}.jpg");
 
         $user->refresh();
         $this->assertNull($user->wildcard_photo_s3_key);
@@ -80,7 +80,7 @@ final class DownloadWildcardPhotoTest extends TestCase
             'wildcard_photo_last_synced_at' => now()->subDay(),
         ]);
 
-        Storage::fake('s3');
+        Storage::fake();
 
         $directorySearch = $this->createMock(DirectorySearch::class);
 
@@ -101,7 +101,7 @@ final class DownloadWildcardPhotoTest extends TestCase
     {
         $user = User::factory()->create();
 
-        Storage::fake('s3');
+        Storage::fake();
 
         $directorySearch = $this->createMock(DirectorySearch::class);
 
@@ -113,7 +113,7 @@ final class DownloadWildcardPhotoTest extends TestCase
         $job = new DownloadWildcardPhotoJob($user);
         $job->handle($directorySearch);
 
-        Storage::disk('s3')->assertMissing("wildcard-photos/{$user->username}.jpg");
+        Storage::disk()->assertMissing("wildcard-photos/{$user->username}.jpg");
 
         $user->refresh();
         $this->assertNull($user->wildcard_photo_s3_key);
@@ -124,7 +124,7 @@ final class DownloadWildcardPhotoTest extends TestCase
     {
         $user = User::factory()->create();
 
-        Storage::fake('s3');
+        Storage::fake();
 
         $directorySearch = $this->createMock(DirectorySearch::class);
 
@@ -141,9 +141,9 @@ final class DownloadWildcardPhotoTest extends TestCase
         $job = new DownloadWildcardPhotoJob($user);
         $job->handle($directorySearch);
 
-        Storage::disk('s3')->assertExists($expectedPath);
+        Storage::disk()->assertExists($expectedPath);
 
-        $storedContent = Storage::disk('s3')->get($expectedPath);
+        $storedContent = Storage::disk()->get($expectedPath);
         $this->assertEquals($originalPhoto, $storedContent);
 
         $user->refresh();
@@ -151,7 +151,7 @@ final class DownloadWildcardPhotoTest extends TestCase
         $this->assertNotNull($user->wildcard_photo_last_synced_at);
     }
 
-    public function test_s3_write_failure_does_not_update_user(): void
+    public function test_a_failed_write_does_not_update_user(): void
     {
         $user = User::factory()->create();
 
@@ -165,9 +165,6 @@ final class DownloadWildcardPhotoTest extends TestCase
             ->with($user->username)
             ->willReturn(['jpegPhoto' => $base64Photo]);
 
-        Storage::shouldReceive('disk')
-            ->with('s3')
-            ->andReturnSelf();
         Storage::shouldReceive('put')
             ->once()
             ->andReturn(false);

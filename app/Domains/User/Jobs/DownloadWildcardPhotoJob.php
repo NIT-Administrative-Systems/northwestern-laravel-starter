@@ -49,14 +49,14 @@ class DownloadWildcardPhotoJob implements ShouldQueue
             return;
         }
 
-        $photoS3Key = "wildcard-photos/{$this->user->username}.jpg";
+        $photoPath = "wildcard-photos/{$this->user->username}.jpg";
 
-        if (! Storage::disk('s3')->put($photoS3Key, $decodedPhoto)) {
+        if (! Storage::put($photoPath, $decodedPhoto)) {
             return;
         }
 
         $this->user->update([
-            'wildcard_photo_s3_key' => $photoS3Key,
+            'wildcard_photo_s3_key' => $photoPath,
             'wildcard_photo_last_synced_at' => now(),
         ]);
     }

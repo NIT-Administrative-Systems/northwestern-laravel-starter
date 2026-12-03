@@ -30,7 +30,7 @@ final class WildcardPhotoControllerTest extends TestCase
 
         $this->user = User::factory()->create();
 
-        Storage::fake('s3');
+        Storage::fake();
     }
 
     public function test_returns_temporary_url_for_user_with_photo_when_authorized(): void
@@ -41,7 +41,7 @@ final class WildcardPhotoControllerTest extends TestCase
             ->once()
             ->andReturn(true);
 
-        Storage::disk('s3')->buildTemporaryUrlsUsing(fn (): string => 'https://example.com/temporary-url');
+        Storage::disk()->buildTemporaryUrlsUsing(fn (): string => 'https://example.com/temporary-url');
 
         $response = $this->actingAs($this->user)
             ->get(route('users.wildcard-photo', $this->user));
@@ -50,17 +50,17 @@ final class WildcardPhotoControllerTest extends TestCase
         $response->assertHeader('Cache-Control', 'max-age=1800, private');
     }
 
-    // The photo job writes to the s3 disk whatever the default disk is.
-    public function test_the_link_is_signed_on_the_disk_the_photo_is_stored_on(): void
+    // The photo job writes to the default disk, so the link is signed there too.
+    public function test_the_link_is_signed_on_the_default_disk(): void
     {
         config(['filesystems.default' => 'local']);
         Storage::fake('local')->buildTemporaryUrlsUsing(fn (string $path): string => "https://local.example/{$path}");
-        Storage::disk('s3')->buildTemporaryUrlsUsing(fn (string $path): string => "https://s3.example/{$path}");
+        Storage::fake('s3')->buildTemporaryUrlsUsing(fn (string $path): string => "https://s3.example/{$path}");
         $this->user->update(['wildcard_photo_s3_key' => self::WILDCARD_PHOTO_KEY]);
 
         $this->actingAs($this->user)
             ->get(route('users.wildcard-photo', $this->user))
-            ->assertRedirect('https://s3.example/' . self::WILDCARD_PHOTO_KEY);
+            ->assertRedirect('https://local.example/' . self::WILDCARD_PHOTO_KEY);
     }
 
     // A deactivated person's page in Administration still shows their photo.
