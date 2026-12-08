@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "912e748ef705c500d9d04615f4ba5093",
+    "content-hash": "7859a32ece0274311f3c4678991ca197",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5585,16 +5585,16 @@
         },
         {
             "name": "northwestern-sysdev/chassis",
-            "version": "v1.7.0",
+            "version": "v1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/NIT-Administrative-Systems/chassis.git",
-                "reference": "0d3df85c5601eab7343b5bbea826c0d23df8211b"
+                "reference": "3c097f0053303a41e8abe957fe1764d1a2008bcf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/NIT-Administrative-Systems/chassis/zipball/0d3df85c5601eab7343b5bbea826c0d23df8211b",
-                "reference": "0d3df85c5601eab7343b5bbea826c0d23df8211b",
+                "url": "https://api.github.com/repos/NIT-Administrative-Systems/chassis/zipball/3c097f0053303a41e8abe957fe1764d1a2008bcf",
+                "reference": "3c097f0053303a41e8abe957fe1764d1a2008bcf",
                 "shasum": ""
             },
             "require": {
@@ -5656,8 +5656,8 @@
                 "issues": "https://github.com/NIT-Administrative-Systems/chassis/issues",
                 "source": "https://github.com/NIT-Administrative-Systems/chassis"
             },
-            "time": "2026-11-18T20:28:18+00:00",
-            "published-time": "2026-11-18T20:28:46+00:00"
+            "time": "2026-12-08T15:24:59+00:00",
+            "published-time": "2026-12-08T15:25:23+00:00"
         },
         {
             "name": "northwestern-sysdev/event-hub-php-sdk",
