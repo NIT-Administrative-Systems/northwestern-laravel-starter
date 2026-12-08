@@ -53,11 +53,23 @@ Media typeapplication/json
 > >
 > > integer format: int64
 > >
+> > #### Example
+> >
+> > ```json
+> > 1024
+> > ```
+> >
 > > **username**
 > >
 > > required
 > >
 > > string
+> >
+> > #### Example
+> >
+> > ```plaintext
+> > abc123
+> > ```
 > >
 > > **auth_type**
 > >
@@ -69,11 +81,23 @@ Media typeapplication/json
 > >
 > > Allowed values: sso local api
 > >
+> > #### Example
+> >
+> > ```plaintext
+> > api
+> > ```
+> >
 > > **first_name**
 > >
 > > required
 > >
 > > string
+> >
+> > #### Example
+> >
+> > ```plaintext
+> > NUIT
+> > ```
 > >
 > > **last_name**
 > >
@@ -81,17 +105,35 @@ Media typeapplication/json
 > >
 > > string
 > >
+> > #### Example
+> >
+> > ```plaintext
+> > API
+> > ```
+> >
 > > **full_name**
 > >
 > > required
 > >
 > > string
 > >
+> > #### Example
+> >
+> > ```plaintext
+> > NUIT API
+> > ```
+> >
 > > **email**
 > >
 > > required
 > >
 > > string format: email
+> >
+> > #### Example
+> >
+> > ```plaintext
+> > nuit.api@example.edu
+> > ```
 > >
 > > **primary_affiliation**
 > >
@@ -101,21 +143,56 @@ Media typeapplication/json
 > >
 > > Allowed values: student faculty staff affiliate not-matched
 > >
+> > #### Example
+> >
+> > ```plaintext
+> > not-matched
+> > ```
+> >
 > > **departments**
 > >
 > > Array\<string>
+> >
+> > #### Example
+> >
+> > ```json
+> > [
+> >   "IT Services",
+> >   "Information Security"
+> > ]
+> > ```
 > >
 > > **job_titles**
 > >
 > > Array\<string>
 > >
+> > #### Example
+> >
+> > ```json
+> > [
+> >   "Systems Administrator"
+> > ]
+> > ```
+> >
 > > **created_at**
 > >
 > > string | null format: date-time
 > >
+> > #### Example
+> >
+> > ```plaintext
+> > 2023-11-06T15:20:00Z
+> > ```
+> >
 > > **updated_at**
 > >
 > > string | null format: date-time
+> >
+> > #### Example
+> >
+> > ```plaintext
+> > 2024-04-09T18:45:10Z
+> > ```
 > >
 > > **roles**
 > >
@@ -129,15 +206,33 @@ Media typeapplication/json
 > > >
 > > > integer format: int64
 > > >
+> > > #### Example
+> > >
+> > > ```json
+> > > 4
+> > > ```
+> > >
 > > > **name**
 > > >
 > > > required
 > > >
 > > > string
 > > >
+> > > #### Example
+> > >
+> > > ```plaintext
+> > > Content Manager
+> > > ```
+> > >
 > > > **assignment_locked**
 > > >
 > > > boolean
+> > >
+> > > #### Example
+> > >
+> > > ```json
+> > > false
+> > > ```
 > > >
 > > > **role_type**
 > > >
@@ -159,11 +254,23 @@ Media typeapplication/json
 > > > >
 > > > > Allowed values: system-managed application-admin application-role api-integration
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > api-integration
+> > > > ```
+> > > >
 > > > > **label**
 > > > >
 > > > > required
 > > > >
 > > > > string
+> > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > API Integration
+> > > > ```
 > > >
 > > > **null**
 > > >
@@ -173,9 +280,21 @@ Media typeapplication/json
 > > >
 > > > string | null format: date-time
 > > >
+> > > #### Example
+> > >
+> > > ```plaintext
+> > > 2025-01-15T18:00:00Z
+> > > ```
+> > >
 > > > **updated_at**
 > > >
 > > > string | null format: date-time
+> > >
+> > > #### Example
+> > >
+> > > ```plaintext
+> > > 2025-04-21T12:05:23Z
+> > > ```
 > > >
 > > > **permissions**
 > > >
@@ -191,6 +310,12 @@ Media typeapplication/json
 > > > >
 > > > > integer format: int64
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```json
+> > > > 17
+> > > > ```
+> > > >
 > > > > **name**
 > > > >
 > > > > required
@@ -198,6 +323,12 @@ Media typeapplication/json
 > > > > Machine-friendly permission name.
 > > > >
 > > > > string
+> > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > manage-users
+> > > > ```
 > > > >
 > > > > **label**
 > > > >
@@ -207,9 +338,21 @@ Media typeapplication/json
 > > > >
 > > > > string
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > Manage Users
+> > > > ```
+> > > >
 > > > > **description**
 > > > >
 > > > > string | null
+> > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > Allows creating, editing, and disabling user accounts.
+> > > > ```
 > > > >
 > > > > **scope**
 > > > >
@@ -221,11 +364,23 @@ Media typeapplication/json
 > > > >
 > > > > Allowed values: system-wide personal
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > system-wide
+> > > > ```
+> > > >
 > > > > **system_managed**
 > > > >
 > > > > required
 > > > >
 > > > > boolean
+> > > >
+> > > > #### Example
+> > > >
+> > > > ```json
+> > > > false
+> > > > ```
 > > > >
 > > > > **api_relevant**
 > > > >
@@ -235,19 +390,43 @@ Media typeapplication/json
 > > > >
 > > > > boolean
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```json
+> > > > true
+> > > > ```
+> > > >
 > > > > **created_at**
 > > > >
 > > > > string | null format: date-time
 > > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > 2024-02-10T16:22:00Z
+> > > > ```
+> > > >
 > > > > **updated_at**
 > > > >
 > > > > string | null format: date-time
+> > > >
+> > > > #### Example
+> > > >
+> > > > ```plaintext
+> > > > 2024-04-02T19:43:12Z
+> > > > ```
 > > >
 > > > **users_count**
 > > >
 > > > Included when a user count aggregate is loaded.
 > > >
 > > > integer | null
+> > >
+> > > #### Example
+> > >
+> > > ```json
+> > > 18
+> > > ```
 
 #### Example
 
@@ -311,11 +490,23 @@ Standard RFC 9457 problem details envelope.
 >
 > string format: uri
 >
+> #### Example
+>
+> ```plaintext
+> about:blank
+> ```
+>
 > **title**
 >
 > required
 >
 > string
+>
+> #### Example
+>
+> ```plaintext
+> Unauthorized
+> ```
 >
 > **status**
 >
@@ -323,9 +514,21 @@ Standard RFC 9457 problem details envelope.
 >
 > integer
 >
+> #### Example
+>
+> ```json
+> 401
+> ```
+>
 > **detail**
 >
 > string | null
+>
+> #### Example
+>
+> ```plaintext
+> Authentication failed
+> ```
 >
 > **instance**
 >
@@ -333,11 +536,23 @@ Standard RFC 9457 problem details envelope.
 >
 > string format: uri-reference
 >
+> #### Example
+>
+> ```plaintext
+> /api/v1/me
+> ```
+>
 > **trace_id**
 >
 > Unique identifier for the API request (if available).
 >
 > string | null
+>
+> #### Example
+>
+> ```plaintext
+> b4f5aa7a-1470-4d92-8d3c-98e7c7de9f5f
+> ```
 
 #### Example
 

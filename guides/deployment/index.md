@@ -57,6 +57,8 @@ Passport signs access tokens with an RSA key pair, which every deployed environm
 
 4. Every instance of the environment uses the same pair. Replacing it invalidates every outstanding access token; see [API Operations](https://laravel-starter.entapp.northwestern.edu/features/api-operations/#signing-keys).
 
+While the API or MCP is on, the OAuth Signing Keys [health check](https://laravel-starter.entapp.northwestern.edu/features/health-checks/) fails until both keys load.
+
 ## Laravel Vapor
 
 Laravel Vapor is a serverless deployment platform built specifically for Laravel applications. Vapor:
