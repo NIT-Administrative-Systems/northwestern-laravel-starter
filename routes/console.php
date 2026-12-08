@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Schedule;
 use Laravel\Passport\Console\PurgeCommand;
 use Laravel\Telescope\Console\PruneCommand as TelescopePruneCommand;
 use Livewire\Features\SupportConsoleCommands\Commands\S3CleanupCommand as CleanTemporaryS3FilesCommand;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 use Spatie\Health\Commands\DispatchQueueCheckJobsCommand;
 use Spatie\Health\Commands\RunHealthChecksCommand;
 use Spatie\Health\Commands\ScheduleCheckHeartbeatCommand;
@@ -53,7 +54,14 @@ use Spatie\Health\Models\HealthCheckResultHistoryItem;
 */
 
 Schedule::command(TelescopePruneCommand::class)->daily();
-Schedule::command(CleanTemporaryS3FilesCommand::class)->daily();
+
+// Livewire's lifecycle rule lives on the bucket, so it needs a disk with one.
+$uploadDisk = config('livewire.temporary_file_upload.disk') ?: config('filesystems.default');
+
+if (FileUploadConfiguration::isUsingS3() && is_string($uploadDisk) && filled(config("filesystems.disks.{$uploadDisk}.bucket"))) {
+    Schedule::command(CleanTemporaryS3FilesCommand::class)->daily();
+}
+
 // model:prune resolves --path from the project root and expands
 // the wildcard, so the scheduler can start in any directory.
 Schedule::command(PruneCommand::class, ['--path' => 'app/Domains/*/Models'])->daily();

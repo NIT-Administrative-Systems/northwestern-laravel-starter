@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Providers;
 
+use App\Domains\Core\Health\PassportKeysCheck;
 use App\Providers\HealthServiceProvider;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use Spatie\Health\Checks\Check;
@@ -24,18 +25,36 @@ final class HealthServiceProviderTest extends TestCase
             'session.driver' => 'array',
         ]);
 
-        $this->assertFalse($this->redisCheck()->shouldRun());
+        $this->assertFalse($this->registered(RedisCheck::class)->shouldRun());
 
         config(['queue.default' => 'redis']);
 
-        $this->assertTrue($this->redisCheck()->shouldRun());
+        $this->assertTrue($this->registered(RedisCheck::class)->shouldRun());
     }
 
-    private function redisCheck(): Check
+    public function test_passport_keys_are_checked_while_the_api_or_mcp_is_on(): void
+    {
+        config(['api.enabled' => false, 'mcp.enabled' => false]);
+
+        $this->assertFalse($this->registered(PassportKeysCheck::class)->shouldRun());
+
+        config(['mcp.enabled' => true]);
+
+        $this->assertTrue($this->registered(PassportKeysCheck::class)->shouldRun());
+
+        config(['api.enabled' => true, 'mcp.enabled' => false]);
+
+        $this->assertTrue($this->registered(PassportKeysCheck::class)->shouldRun());
+    }
+
+    /**
+     * @param  class-string<Check>  $class
+     */
+    private function registered(string $class): Check
     {
         Health::clearChecks();
         new HealthServiceProvider($this->app)->boot();
 
-        return Health::registeredChecks()->sole(fn (Check $check): bool => $check instanceof RedisCheck);
+        return Health::registeredChecks()->sole(fn (Check $check): bool => $check instanceof $class);
     }
 }

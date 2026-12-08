@@ -63,6 +63,8 @@ Passport signs access tokens with an RSA key pair, which every deployed environm
 3. Delete the temporary directory. The environment's private key now lives only in its secrets.
 4. Every instance of the environment uses the same pair. Replacing it invalidates every outstanding access token; see [API Operations](/features/api-operations/#signing-keys).
 
+While the API or MCP is on, the OAuth Signing Keys [health check](/features/health-checks/) fails until both keys load.
+
 ## Laravel Vapor
 
 Laravel Vapor is a serverless deployment platform built specifically for Laravel applications. Vapor:
