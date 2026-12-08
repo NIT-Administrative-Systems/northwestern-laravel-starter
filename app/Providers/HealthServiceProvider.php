@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Domains\Core\Health\DirectorySearchCheck;
+use App\Domains\Core\Health\PassportKeysCheck;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Health\Checks\Checks\CacheCheck;
@@ -55,6 +56,10 @@ class HealthServiceProvider extends ServiceProvider
             // Optional locally, but a deployed environment without a key should still fail.
             DirectorySearchCheck::new()
                 ->unless(App::isLocal() && blank(config('nusoa.directorySearch.apiKey'))),
+
+            // Nothing issues or checks a token while the API and MCP are off.
+            PassportKeysCheck::new()
+                ->if(config('api.enabled') || config('mcp.enabled')),
         ]);
     }
 
