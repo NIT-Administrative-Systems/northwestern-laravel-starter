@@ -15,11 +15,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Changed
 
 - Updated `northwestern-sysdev/chassis` to `^1.7.1`. In an environment without usable Passport keys, a request that another middleware had already answered, such as a scanner's request to `/mcp` while MCP is off, no longer reports `LogicException: Invalid key supplied`.
+- Updated PHP dependencies, including Laravel `13.46.0`, Filament `5.12.5`, Livewire `4.4.12`, Pest `5.4.0`, `pestphp/pest-plugin-browser` `5.3.0`, PHPStan `2.4.0`, Larastan `3.16.0`, Rector `2.9.4`, `spatie/laravel-permission` `8.6.0`, swagger-php `7.15.0`, the Sentry PHP SDK `4.39.0`, and related transitive packages. Filament frontend assets were republished, and the Inter font files they replaced were removed. PHPUnit stays at `13.4.7`, which Pest `5.4.0` still requires.
+- Updated frontend dependencies: Vite `8.4.1`, `@sentry/browser` and `@sentry/vite-plugin` `11.23.0`, Prettier `3.10.2`, Playwright `1.65.2` and concurrently `10.1.0`.
+- Updated the documentation site to Astro `7.4.14`, Mermaid `12.4.1`, `astro-mermaid` `2.2.2`, `starlight-openapi` `0.27.2` and Vite `8.4.1`.
 
 ### Fixed
 
 - `livewire:configure-s3-upload-cleanup` is scheduled only when the temporary upload disk is an S3 disk with a bucket. Without `AWS_BUCKET`, it failed every night with a `TypeError` from the S3 adapter.
 - Below production, the scheduler wakes a paused database before it starts a task, except the schedule heartbeat, and waits up to about a minute for it. A task that connected while the database was still waking timed out and didn't run that day; its own error isn't reported below production, so Sentry saw only "Scheduled command [...] failed with exit code [1]".
+- The pull request workflow's coverage report merges its shards again. phpcov `13.3`, which the workflow installs, reads only coverage written by `phpunit/php-code-coverage` `14.6` or later, so `php-code-coverage` is updated to `14.6.1`.
 
 ## [v3.6.0] - 2026-12-03
 
