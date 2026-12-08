@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.7.0] - 2026-12-08
+
+### Added
+
+- An OAuth Signing Keys health check fails when Passport can't load `PASSPORT_PRIVATE_KEY` or `PASSPORT_PUBLIC_KEY` (or, locally, the key files `db:rebuild` writes), while the API or MCP is on. Without both keys, no access token can be issued or checked. An environment that has been running without them will now fail the check.
+
+### Changed
+
+- Updated `northwestern-sysdev/chassis` to `^1.7.1`. In an environment without usable Passport keys, a request that another middleware had already answered, such as a scanner's request to `/mcp` while MCP is off, no longer reports `LogicException: Invalid key supplied`.
+
+### Fixed
+
+- `livewire:configure-s3-upload-cleanup` is scheduled only when the temporary upload disk is an S3 disk with a bucket. Without `AWS_BUCKET`, it failed every night with a `TypeError` from the S3 adapter.
+- Below production, the scheduler wakes a paused database before it starts a task, except the schedule heartbeat, and waits up to about a minute for it. A task that connected while the database was still waking timed out and didn't run that day; its own error isn't reported below production, so Sentry saw only "Scheduled command [...] failed with exit code [1]".
+
 ## [v3.6.0] - 2026-12-03
 
 ### Added
@@ -1166,7 +1181,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.6.0...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...HEAD
+[v3.7.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.6.0...v3.7.0
 [v3.6.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.5.0...v3.6.0
 [v3.5.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.4.0...v3.5.0
 [v3.4.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.3.0...v3.4.0
