@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.7.1] - 2026-12-11
+
+### Changed
+
+- Updated `northwestern-sysdev/tdx-php-sdk` to `^0.6.1`, whose config reads `TDX_TICKET_APP_NAME` and `TDX_CLIENT_APP_NAME` from the environment. The starter's copy of `config/team-dynamix.php`, which existed only to work around that, is removed, so the TeamDynamix connection is configured in one place: the SDK's config. The settings for new tickets stay under `team-dynamix` in `config/support.php`. An application that edited its `config/team-dynamix.php` can keep it, since Laravel prefers a published config file.
+
 ## [v3.7.0] - 2026-12-08
 
 ### Added
@@ -1185,7 +1191,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...HEAD
+[v3.7.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...v3.7.1
 [v3.7.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.6.0...v3.7.0
 [v3.6.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.5.0...v3.6.0
 [v3.5.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.4.0...v3.5.0
