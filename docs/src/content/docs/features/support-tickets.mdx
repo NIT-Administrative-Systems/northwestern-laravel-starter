@@ -113,7 +113,7 @@ When the email gateway is used as a fallback after a primary gateway failure, th
 
 ### TeamDynamix Gateway
 
-The [TeamDynamix](https://services.northwestern.edu/TDNext) (TDX) gateway submits tickets to the TDX REST API using the [`northwestern-sysdev/tdx-php-sdk`](https://github.com/NIT-Administrative-Systems/tdx-php-sdk) package. The SDK handles authentication and token management, and covers a broad surface beyond ticket creation: people/group lookups, service catalog queries, and metadata management. The SDK's own config reads the connection settings below from the environment, so there is nothing to publish. The settings for new tickets are under `team-dynamix` in `config/support.php`.
+The [TeamDynamix](https://services.northwestern.edu/TDNext) (TDX) gateway submits tickets to the TDX REST API using the [`northwestern-sysdev/tdx-php-sdk`](https://github.com/NIT-Administrative-Systems/tdx-php-sdk) package. The SDK handles authentication and token management, and covers a broad surface beyond ticket creation: people/group lookups, service catalog queries, and metadata management.
 
 The gateway resolves metadata IDs (ticket type, form, status, priority, service) through the `TeamDynamixCacheRepository`, which caches name-to-ID lookups for one week to avoid repeated API round-trips:
 
@@ -121,14 +121,14 @@ The gateway resolves metadata IDs (ticket type, form, status, priority, service)
 # .env
 SUPPORT_DRIVER=team-dynamix
 
-# Connection, read by the SDK's config
+# TDX SDK credentials
 TDX_API_BASE_URL=https://services.northwestern.edu/TDWebApi
 TDX_USERNAME=your-service-account
 TDX_PASSWORD=your-password
 TDX_TICKET_APP_NAME=your-app-name
 TDX_CLIENT_APP_NAME=your-client-app
 
-# New tickets, read by config/support.php
+# TDX ticket defaults
 TDX_ASSIGNEE_ID=12345
 TDX_TICKET_TYPE=Default
 TDX_FORM_TYPE="NU Base Service Request"
