@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7859a32ece0274311f3c4678991ca197",
+    "content-hash": "7d3ddcec6c6e6b785691bd834b7dceb3",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5848,16 +5848,16 @@
         },
         {
             "name": "northwestern-sysdev/tdx-php-sdk",
-            "version": "v0.6.0",
+            "version": "v0.6.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/NIT-Administrative-Systems/tdx-php-sdk",
-                "reference": "bac0a7a248b1488fe216240809c905ab09620c6a"
+                "url": "https://github.com/NIT-Administrative-Systems/tdx-php-sdk.git",
+                "reference": "1750e58702c76577330f7ab9cd6aa098ff2a0f36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/NIT-Administrative-Systems/tdx-php-sdk/zipball/bac0a7a248b1488fe216240809c905ab09620c6a",
-                "reference": "bac0a7a248b1488fe216240809c905ab09620c6a",
+                "url": "https://api.github.com/repos/NIT-Administrative-Systems/tdx-php-sdk/zipball/1750e58702c76577330f7ab9cd6aa098ff2a0f36",
+                "reference": "1750e58702c76577330f7ab9cd6aa098ff2a0f36",
                 "shasum": ""
             },
             "require": {
@@ -5896,8 +5896,18 @@
                 }
             ],
             "description": "An SDK for the TeamDynamix REST APIs",
-            "time": "2026-03-12T20:15:27+00:00",
-            "published-time": "2026-03-12T20:15:56+00:00"
+            "support": {
+                "issues": "https://github.com/NIT-Administrative-Systems/tdx-php-sdk/issues",
+                "source": "https://github.com/NIT-Administrative-Systems/tdx-php-sdk/tree/v0.6.1"
+            },
+            "funding": [
+                {
+                    "url": "http://northwestern.edu/giving",
+                    "type": "custom"
+                }
+            ],
+            "time": "2026-12-11T14:25:47+00:00",
+            "published-time": "2026-12-11T14:26:14+00:00"
         },
         {
             "name": "nunomaduro/termwind",

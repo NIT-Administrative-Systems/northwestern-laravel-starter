@@ -77,8 +77,10 @@ return [
     | TeamDynamix Gateway
     |--------------------------------------------------------------------------
     |
-    | Where TeamDynamix tickets are filed and how they are classified. The API
-    | credentials TeamDynamix is called with are in config/team-dynamix.php.
+    | Where new TeamDynamix tickets go and how they are classified. The API
+    | connection and its credentials come from tdx-php-sdk's own config,
+    | which reads them from env variables, such as TDX_API_BASE_URL.
+    | It ships with the package, so there is nothing to publish.
     |
     */
 
