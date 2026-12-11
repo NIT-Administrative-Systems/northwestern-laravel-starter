@@ -102,7 +102,7 @@ When the email gateway is used as a fallback after a primary gateway failure, th
 
 ### TeamDynamix Gateway
 
-The [TeamDynamix](https://services.northwestern.edu/TDNext) (TDX) gateway submits tickets to the TDX REST API using the [`northwestern-sysdev/tdx-php-sdk`](https://github.com/NIT-Administrative-Systems/tdx-php-sdk) package. The SDK handles authentication and token management, and covers a broad surface beyond ticket creation: people/group lookups, service catalog queries, and metadata management. The starter ships `config/team-dynamix.php`, which reads the connection settings below from the environment and replaces the SDK’s own config, so there is nothing to publish.
+The [TeamDynamix](https://services.northwestern.edu/TDNext) (TDX) gateway submits tickets to the TDX REST API using the [`northwestern-sysdev/tdx-php-sdk`](https://github.com/NIT-Administrative-Systems/tdx-php-sdk) package. The SDK handles authentication and token management, and covers a broad surface beyond ticket creation: people/group lookups, service catalog queries, and metadata management.
 
 The gateway resolves metadata IDs (ticket type, form, status, priority, service) through the `TeamDynamixCacheRepository`, which caches name-to-ID lookups for one week to avoid repeated API round-trips:
 
@@ -381,11 +381,11 @@ TDX service account password
 
 [#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-ticket-app-name)`TDX_TICKET_APP_NAME`Required
 
-TDTickets application where tickets are created (read by `config/team-dynamix.php`)
+TDTickets application where tickets are created
 
 [#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-client-app-name)`TDX_CLIENT_APP_NAME`Required
 
-TDClient application where services are managed (read by `config/team-dynamix.php`)
+TDClient application where services are managed
 
 [#](https://laravel-starter.entapp.northwestern.edu/features/support-tickets/#prop-tdx-assignee-id)`TDX_ASSIGNEE_ID`Required
 
