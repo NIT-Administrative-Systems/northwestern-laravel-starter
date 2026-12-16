@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.8.0] - 2026-12-16
+
+### Added
+
+- `composer setup` sets up a checkout in one command: it installs the PHP dependencies, prepares `.env` and the application key, runs `db:rebuild`, and installs and builds the frontend assets.
+- In a linked git worktree, `composer setup` first runs Chassis's new `worktree:prepare`, which gives the worktree its own `.env`, databases and Herd site. It copies the main checkout's `.env`, names `DB_DATABASE` and `DB_PHPUNIT_DATABASE` after the worktree and creates both databases, and with Herd links the worktree as its own HTTPS site and sets `APP_URL`. In the main checkout it does nothing.
+
+### Changed
+
+- Updated `northwestern-sysdev/chassis` to `^1.8.0`, which adds `worktree:prepare`. `db:rebuild` refuses to run in a worktree whose database is the main checkout's and says to run `worktree:prepare`, and it no longer fails on an empty database when the cache uses the database store.
+
+### Fixed
+
+- The sign-in page and other guest pages failed with `Undefined array key 0` when Passport couldn't load its keys, as in a fresh checkout before `db:rebuild`. The header's impersonation banner asked lab404 whether someone was impersonating while it rendered, which builds Passport's guard, and the error it caught left Blade's stack of components unbalanced. The header now asks before rendering the banner.
+
 ## [v3.7.1] - 2026-12-11
 
 ### Changed
@@ -1191,7 +1206,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.0...HEAD
+[v3.8.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...v3.8.0
 [v3.7.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...v3.7.1
 [v3.7.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.6.0...v3.7.0
 [v3.6.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.5.0...v3.6.0

@@ -23,6 +23,7 @@ shared with GitHub Copilot. Follow them. The documentation site is in `docs/`
 
 | Task                            | Command                                                                        |
 | ------------------------------- | ------------------------------------------------------------------------------ |
+| Set up a checkout or worktree   | `composer setup` (dependencies, `.env`, databases, demo data, assets)          |
 | Run the app locally             | `composer dev` (server, queue, logs, Vite)                                     |
 | Sign in locally                 | Open `/app/login/as/nuit.admin` (or another `DemoUserSeeder::SIGN_IN_AS` user) |
 | PHP tests                       | `vendor/bin/pest --parallel`                                                   |
@@ -33,6 +34,12 @@ shared with GitHub Copilot. Follow them. The documentation site is in `docs/`
 | Type-check TypeScript           | `pnpm typecheck`                                                               |
 | Build assets                    | `pnpm build`                                                                   |
 | Browser tests                   | `composer test:browser` (after `pnpm build`; not part of `pest --parallel`)    |
+
+In a git worktree, `composer setup` runs `worktree:prepare` first: it copies the main checkout's
+`.env` and gives the worktree its own two databases and, with Herd, its own HTTPS site, so it
+never touches the main checkout's data. It needs PHP 8.5; if `php -v` shows an older default, run
+it with Herd's `php85` binary. Before removing a worktree, `herd unlink` its site and drop its
+databases; `worktree:prepare` prints all three names.
 
 Before calling work done, run the PHP tests, PHPStan and both formatters, rebuild assets if
 you changed Blade, CSS or TypeScript, and run the browser tests if you added or changed a page.
