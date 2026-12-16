@@ -31,7 +31,9 @@ The docs site is an [Astro Starlight](https://starlight.astro.build/) project in
 
 With [Laravel Herd](https://herd.laravel.com/), Herd serves the site at `https://your-project-name.test`, named by `herd.yml`, and Herd Pro runs the PostgreSQL, Redis and RustFS services that `herd.yml` lists. Use that address rather than the one `php artisan serve` prints; `composer dev` still provides the queue worker, the log stream and Vite. [Installation](https://laravel-starter.entapp.northwestern.edu/getting-started/installation/) covers the first-time setup.
 
-A local environment needs no credentials: copy `.env.example`, run `php artisan key:generate` and `php artisan db:rebuild`, and sign in as a seeded demo user. That makes worktrees and agents cheap to set up. An agent working in the browser signs in by opening `/app/login/as/{username}` (for example `/app/login/as/nuit.admin`) at whatever host and port the app is served on. See [Signing In Locally](https://laravel-starter.entapp.northwestern.edu/features/authentication/#signing-in-locally).
+A local environment needs no credentials: `composer setup` installs the dependencies, copies `.env.example`, generates the application key, runs `db:rebuild` and builds the assets, and you sign in as a seeded demo user. That makes worktrees and agents cheap to set up.
+
+In a git worktree, `composer setup` first runs [`worktree:prepare`](https://laravel-starter.entapp.northwestern.edu/reference/commands/#worktreeprepare), which copies the main checkout’s `.env` and gives the worktree its own databases and, with Herd, its own HTTPS site. A second session or an agent can then rebuild its database without touching yours. An agent working in the browser signs in by opening `/app/login/as/{username}` (for example `/app/login/as/nuit.admin`) at whatever host and port the app is served on. See [Signing In Locally](https://laravel-starter.entapp.northwestern.edu/features/authentication/#signing-in-locally).
 
 ## Quality gates
 

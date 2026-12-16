@@ -601,6 +601,24 @@ If a file with the same slug already exists, a numeric suffix is appended automa
 
 ## Development Commands
 
+### `worktree:prepare`
+
+Give a linked git worktree its own `.env`, databases and Herd site, so it can run beside the main checkout. The command comes from Chassis. `composer setup` runs it first; in the main checkout it does nothing.
+
+```bash
+php artisan worktree:prepare
+```
+
+**What it does:**
+
+1. Copies the main checkout’s `.env`, or `.env.example` if there isn’t one, unless the worktree already has a `.env`
+2. Sets every `DB_*DATABASE` key, here `DB_DATABASE` and `DB_PHPUNIT_DATABASE`, to the main checkout’s name followed by the worktree’s, and creates each PostgreSQL database if it doesn’t exist
+3. With Herd, links the worktree as its own site over HTTPS on the PHP version `herd.yml` names, and sets `APP_URL` to it. Without Herd, it says to serve the worktree with `php artisan serve`
+
+Names come from the main checkout each time, so running it again changes nothing. A database name stays within PostgreSQL’s limit, leaving room for the suffix parallel tests add, and a site’s host name within the 64 characters a certificate allows. A longer name is cut short and ends in a hash of the worktree’s name, so worktrees whose names start alike still get their own.
+
+Before removing a worktree, run `herd unlink` with its site name and drop its two databases.
+
 ### `netid:update:test {netId} {action}`
 
 Simulate a message from the EventHub **NetID Updates** topic to test the NetID update webhook.
