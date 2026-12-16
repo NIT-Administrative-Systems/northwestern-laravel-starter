@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.8.0] - 2026-12-16
+
 ### Added
 
 - `composer setup` sets up a checkout in one command: it installs the PHP dependencies, prepares `.env` and the application key, runs `db:rebuild`, and installs and builds the frontend assets.
@@ -1204,7 +1206,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.0...HEAD
+[v3.8.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...v3.8.0
 [v3.7.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...v3.7.1
 [v3.7.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.6.0...v3.7.0
 [v3.6.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.5.0...v3.6.0
