@@ -6,6 +6,7 @@ namespace Tests\Feature\Exceptions;
 
 use App\Domains\User\Models\User;
 use Illuminate\Support\Facades\Route;
+use League\OAuth2\Server\ResourceServer;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
@@ -110,6 +111,23 @@ final class ErrorPagesTest extends TestCase
             ->get('/no-such-page')
             ->assertNotFound()
             ->assertDontSee('Leave Impersonation');
+    }
+
+    public function test_the_header_renders_for_guests_when_passport_cannot_load_its_keys(): void
+    {
+        // Looking for an impersonation builds every guard,
+        // Passport's too, and that one loads the keys.
+        config(['passport.private_key' => 'not-a-key', 'passport.public_key' => 'not-a-key']);
+        $this->app->forgetInstance(ResourceServer::class);
+        auth()->forgetGuards();
+
+        $this->get('/app/login')
+            ->assertOk()
+            ->assertDontSee('Leave Impersonation');
+
+        $this->get('/no-such-page')
+            ->assertNotFound()
+            ->assertSee('Page Not Found');
     }
 
     public function test_the_header_shows_the_unit_lockup_when_one_is_set(): void

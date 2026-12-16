@@ -38,11 +38,14 @@
     $hasLockup = NorthwesternTheme::lockupUrl() !== null;
 
     // Its defaults (lab404's session, impersonate.leave) match the panels' banner.
-    $impersonationBanner = rescue(
-        fn(): string => Blade::render('<x-northwestern-filament-theme::impersonation-banner />'),
-        '',
-        report: false,
-    );
+    //
+    // For a guest, is_impersonating() builds every guard, and Passport's
+    // throws when its keys can't load. It's asked before the render:
+    // a component that throws mid-render, even inside a rescue(),
+    // leaves Blade's stack of open components out of balance.
+    $impersonationBanner = rescue(fn(): bool => is_impersonating(), false, report: false)
+        ? Blade::render('<x-northwestern-filament-theme::impersonation-banner />')
+        : '';
 @endphp
 
 {!! $impersonationBanner !!}

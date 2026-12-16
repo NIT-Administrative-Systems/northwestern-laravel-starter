@@ -29,7 +29,7 @@
         "league/flysystem-aws-s3-v3": "^3.29",
         "livewire/livewire": "^4.0",
         "mockery/mockery": "^1.6",
-        "northwestern-sysdev/chassis": "^1.7.1",
+        "northwestern-sysdev/chassis": "^1.7.3",
         "northwestern-sysdev/laravel-soa": "^12.0",
         "northwestern-sysdev/northwestern-filament-theme": "^4.4.0",
         "northwestern-sysdev/tdx-php-sdk": "^0.6.1",
@@ -92,6 +92,16 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi",
             "@php -r \"if (!file_exists('.env')) { copy('.env.example', '.env'); }\""
+        ],
+        "setup": [
+            "Composer\\Config::disableProcessTimeout",
+            "@composer install --no-interaction",
+            "@php artisan worktree:prepare --ansi",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate --ansi",
+            "@php artisan db:rebuild --ansi",
+            "pnpm install --frozen-lockfile",
+            "pnpm build"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
