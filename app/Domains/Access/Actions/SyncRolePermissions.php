@@ -40,7 +40,8 @@ final readonly class SyncRolePermissions
         $grantable = $permissions
             ->filter(fn (Permission $permission): bool => $permission->system_managed
                 ? $grantsSystemPermissions
-                : $permission->api_relevant === $isApiRole)
+                // API-relevant means also a scope, not API-only: people may hold it too.
+                : ! $isApiRole || $permission->api_relevant)
             ->pluck('name')
             ->all();
 

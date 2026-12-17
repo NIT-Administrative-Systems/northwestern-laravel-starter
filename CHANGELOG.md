@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed
+
+- Interface roles keep API-relevant permissions such as `view-users`. The role form offered them only to API Integration roles, and saving an interface role dropped them, so a person couldn't hold one through a role.
+
 ## [v3.8.1] - 2026-12-17
 
 ### Added

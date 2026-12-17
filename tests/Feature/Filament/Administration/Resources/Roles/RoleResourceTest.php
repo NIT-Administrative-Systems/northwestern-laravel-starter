@@ -135,6 +135,21 @@ final class RoleResourceTest extends TestCase
         $this->assertSame(RoleTypeEnum::ApiIntegration, $role->fresh()->role_type->slug);
     }
 
+    public function test_saving_an_interface_role_keeps_view_users(): void
+    {
+        $this->actingAs($this->roleEditor());
+
+        $role = Role::factory()->forRoleType(RoleTypeEnum::ApplicationRole)->hasPermissions([SystemPermission::ViewUsers])->create();
+
+        Livewire::test(EditRole::class, ['record' => $role->getRouteKey()])
+            ->assertFormFieldExists('regular_permissions')
+            ->fillForm(['name' => 'Renamed'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame([SystemPermission::ViewUsers->value], $this->permissionsOf('Renamed'));
+    }
+
     public function test_a_global_search_result_counts_the_roles_people_and_permissions(): void
     {
         $role = Role::factory()->forRoleType(RoleTypeEnum::ApplicationRole)->hasPermissions([SystemPermission::ViewUsers, SystemPermission::EditUsers])->create();
