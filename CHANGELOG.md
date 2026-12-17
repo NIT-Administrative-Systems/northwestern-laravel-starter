@@ -10,6 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - The Applying Upstream Updates guide has a prompt for a coding agent that updates an application selectively. It sorts the changelog entries since the application's starter version into fixes to port, features to ask about, and changes that don't apply, waits for answers, then applies them in release order and lists any fix the application has that the starter lacks.
 
+### Fixed
+
+- The Administration panel's Back to and Account links do a full page load into the app panel, as the app panel's links into Administration already did. They opened the app panel with `wire:navigate`.
+- `FAILED_JOB_RETENTION_DAYS` and `JOB_BATCH_RETENTION_DAYS` keep every row when they aren't a number, as the model retention periods do. The scheduler cast them to an integer, so `false` or `never`, set to turn pruning off, became 0 and pruned every failed job or batch each day.
+
 ## [v3.8.0] - 2026-12-16
 
 ### Added

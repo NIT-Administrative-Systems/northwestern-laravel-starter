@@ -89,11 +89,13 @@ Schedule::command(PruneMcpClientsCommand::class)->daily();
 
 // The queue's own tables, which model:prune doesn't reach. Their retention is
 // in days, like the others under platform.retention, and null keeps them.
-if (filled($failedJobDays = config('platform.retention.failed_jobs'))) {
+//
+// Only a number counts: false or a word would cast to 0 and prune every row.
+if (is_numeric($failedJobDays = config('platform.retention.failed_jobs'))) {
     Schedule::command(PruneFailedJobsCommand::class, ['--hours' => 24 * (int) $failedJobDays])->daily();
 }
 
-if (filled($jobBatchDays = config('platform.retention.job_batches'))) {
+if (is_numeric($jobBatchDays = config('platform.retention.job_batches'))) {
     $jobBatchHours = 24 * (int) $jobBatchDays;
     Schedule::command(PruneBatchesCommand::class, ['--hours' => $jobBatchHours, '--unfinished' => $jobBatchHours, '--cancelled' => $jobBatchHours])->daily();
 }

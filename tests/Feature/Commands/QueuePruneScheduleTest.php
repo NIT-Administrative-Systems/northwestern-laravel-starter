@@ -6,7 +6,9 @@ namespace Tests\Feature\Commands;
 
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Schedule as ScheduleFacade;
 use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
@@ -19,19 +21,49 @@ final class QueuePruneScheduleTest extends TestCase
 {
     public function test_failed_jobs_are_pruned_daily_after_thirty_days(): void
     {
-        $this->assertStringEndsWith('queue:prune-failed --hours=720', $this->scheduled('queue:prune-failed')->command);
-        $this->assertSame('0 0 * * *', $this->scheduled('queue:prune-failed')->expression);
+        $this->assertSame(['0 0 * * * queue:prune-failed --hours=720'], $this->scheduled('queue:prune-failed'));
     }
 
     public function test_job_batches_are_pruned_daily_after_thirty_days_finished_or_not(): void
     {
-        $this->assertStringEndsWith('queue:prune-batches --hours=720 --unfinished=720 --cancelled=720', $this->scheduled('queue:prune-batches')->command);
-        $this->assertSame('0 0 * * *', $this->scheduled('queue:prune-batches')->expression);
+        $this->assertSame(['0 0 * * * queue:prune-batches --hours=720 --unfinished=720 --cancelled=720'], $this->scheduled('queue:prune-batches'));
     }
 
-    private function scheduled(string $command): Event
+    #[DataProvider('retentionsThatKeepEverything')]
+    public function test_a_retention_that_is_not_a_number_keeps_everything(mixed $retention): void
     {
-        return collect(resolve(Schedule::class)->events())
-            ->sole(fn (Event $event): bool => str_contains((string) $event->command, $command));
+        config(['platform.retention.failed_jobs' => $retention, 'platform.retention.job_batches' => $retention]);
+
+        $this->assertSame([], $this->scheduled('queue:prune-failed'));
+        $this->assertSame([], $this->scheduled('queue:prune-batches'));
+    }
+
+    /** @return \Iterator<string, array{mixed}> */
+    public static function retentionsThatKeepEverything(): \Iterator
+    {
+        yield 'null' => [null];
+        yield 'false' => [false];
+        yield 'a word' => ['never'];
+    }
+
+    /**
+     * Define the schedule again with the current configuration and
+     * return each run of the command as its time and arguments.
+     *
+     * @return list<string>
+     */
+    private function scheduled(string $command): array
+    {
+        $schedule = new Schedule();
+        $this->app->instance(Schedule::class, $schedule);
+        ScheduleFacade::clearResolvedInstance(Schedule::class);
+
+        require base_path('routes/console.php');
+
+        return collect($schedule->events())
+            ->filter(fn (Event $event): bool => str_contains((string) $event->command, $command))
+            ->map(fn (Event $event): string => $event->expression . ' ' . str((string) $event->command)->after("'artisan' "))
+            ->values()
+            ->all();
     }
 }

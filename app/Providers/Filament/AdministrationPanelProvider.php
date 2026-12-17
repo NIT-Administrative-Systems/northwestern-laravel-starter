@@ -37,6 +37,8 @@ class AdministrationPanelProvider extends PanelProvider
             ->spaUrlExceptions([
                 url('/auth/*'),
                 url('/impersonate/*'),
+                url('/' . AppPanelProvider::ID),
+                url('/' . AppPanelProvider::ID . '/*'),
             ])
             ->id(self::ID)
             ->path(self::ID)
