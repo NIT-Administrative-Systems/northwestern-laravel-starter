@@ -90,25 +90,13 @@ Schedule::command(PruneMcpClientsCommand::class)->daily();
 // The queue's own tables, which model:prune doesn't reach. Their retention is
 // in days, like the others under platform.retention, and null keeps them.
 //
-// So does anything but a whole number of days. A cast
-// would turn "thirty" into 0 and prune every row.
-$retentionHours = static function (string $key): ?int {
-    $days = config("platform.retention.{$key}");
-
-    if (! is_int($days) && ! is_string($days)) {
-        return null;
-    }
-
-    $days = filter_var($days, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
-
-    return $days === false ? null : 24 * $days;
-};
-
-if (($failedJobHours = $retentionHours('failed_jobs')) !== null) {
-    Schedule::command(PruneFailedJobsCommand::class, ['--hours' => $failedJobHours])->daily();
+// Only a number counts: false or a word would cast to 0 and prune every row.
+if (is_numeric($failedJobDays = config('platform.retention.failed_jobs'))) {
+    Schedule::command(PruneFailedJobsCommand::class, ['--hours' => 24 * (int) $failedJobDays])->daily();
 }
 
-if (($jobBatchHours = $retentionHours('job_batches')) !== null) {
+if (is_numeric($jobBatchDays = config('platform.retention.job_batches'))) {
+    $jobBatchHours = 24 * (int) $jobBatchDays;
     Schedule::command(PruneBatchesCommand::class, ['--hours' => $jobBatchHours, '--unfinished' => $jobBatchHours, '--cancelled' => $jobBatchHours])->daily();
 }
 

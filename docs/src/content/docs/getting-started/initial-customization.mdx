@@ -305,7 +305,7 @@ The scheduler runs `model:prune` daily, which deletes records older than their r
 Audit logs often back FERPA, HIPAA or university record-keeping requirements, so the starter keeps them unless you set a period.
 </Aside>
 
-`model:prune` doesn't reach the queue's own tables, so the scheduler runs `queue:prune-failed` and `queue:prune-batches` daily for failed jobs and job batches, with their periods converted to hours. Setting either to `null`, or to anything but a whole number of days, leaves its table alone.
+`model:prune` doesn't reach the queue's own tables, so the scheduler runs `queue:prune-failed` and `queue:prune-batches` daily for failed jobs and job batches, with their periods converted to hours. Setting either to `null`, or to anything that isn't a number, leaves its table alone.
 
 A few records are cleaned up on fixed schedules of their own: OAuth tokens and codes 31 days after they expire, and unused self-registered MCP clients. See [Cleanup and Revocation](/features/api-operations/#cleanup-and-revocation).
 

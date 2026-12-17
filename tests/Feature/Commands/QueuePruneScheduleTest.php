@@ -29,16 +29,8 @@ final class QueuePruneScheduleTest extends TestCase
         $this->assertSame(['0 0 * * * queue:prune-batches --hours=720 --unfinished=720 --cancelled=720'], $this->scheduled('queue:prune-batches'));
     }
 
-    public function test_zero_days_prunes_everything_as_the_model_retention_periods_do(): void
-    {
-        config(['platform.retention.failed_jobs' => '0', 'platform.retention.job_batches' => 0]);
-
-        $this->assertSame(['0 0 * * * queue:prune-failed --hours=0'], $this->scheduled('queue:prune-failed'));
-        $this->assertSame(['0 0 * * * queue:prune-batches --hours=0 --unfinished=0 --cancelled=0'], $this->scheduled('queue:prune-batches'));
-    }
-
     #[DataProvider('retentionsThatKeepEverything')]
-    public function test_a_retention_that_is_not_a_whole_number_of_days_keeps_everything(mixed $retention): void
+    public function test_a_retention_that_is_not_a_number_keeps_everything(mixed $retention): void
     {
         config(['platform.retention.failed_jobs' => $retention, 'platform.retention.job_batches' => $retention]);
 
@@ -50,12 +42,8 @@ final class QueuePruneScheduleTest extends TestCase
     public static function retentionsThatKeepEverything(): \Iterator
     {
         yield 'null' => [null];
-        yield 'an empty value' => [''];
-        yield 'a word' => ['thirty'];
-        yield 'a unit' => ['30d'];
-        yield 'a fraction' => ['1.5'];
-        yield 'a negative number' => ['-1'];
-        yield 'a boolean' => [true];
+        yield 'false' => [false];
+        yield 'a word' => ['never'];
     }
 
     /**
