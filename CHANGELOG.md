@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed
+
+- The Administration panel's Back to and Account links do a full page load into the app panel, as the app panel's links into Administration already did. They opened the app panel with `wire:navigate`.
+- `FAILED_JOB_RETENTION_DAYS` and `JOB_BATCH_RETENTION_DAYS` keep every row when they aren't a number, as the model retention periods do. The scheduler cast them to an integer, so `false` or `never`, set to turn pruning off, became 0 and pruned every failed job or batch each day.
+
 ## [v3.8.0] - 2026-12-16
 
 ### Added
