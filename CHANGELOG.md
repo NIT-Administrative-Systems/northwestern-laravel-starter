@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed
+
+- The Administration panel's Back to and Account links do a full page load into the app panel, as the app panel's links into Administration already did. They opened the app panel with `wire:navigate`.
+
 ## [v3.8.0] - 2026-12-16
 
 ### Added

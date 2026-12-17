@@ -20,6 +20,7 @@ use App\Filament\Administration\Resources\Users\Pages\ManageUserActivity;
 use App\Filament\Administration\Resources\Users\Pages\ManageUserApiCredentials;
 use App\Filament\Administration\Resources\Users\UserResource;
 use App\Providers\Filament\AdministrationPanelProvider;
+use Dom\HTMLDocument;
 use Filament\Facades\Filament;
 use Livewire\Livewire;
 use Northwestern\SysDev\Chassis\Testing\Browser\FilamentPages;
@@ -102,6 +103,27 @@ final class AdministrationPanelProviderTest extends TestCase
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * The app panel is another Filament app, so leaving Administration
+     * for it loads the page in full, as the app panel already does
+     * for its own links into Administration.
+     */
+    public function test_links_into_the_app_panel_load_the_page_in_full(): void
+    {
+        $superAdministrator = User::factory()->create();
+        $superAdministrator->roles()->attach(Role::query()->where('name', SystemRole::SuperAdministrator)->sole());
+
+        $html = (string) $this->actingAs($superAdministrator)->get('/administration')->assertOk()->getContent();
+        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+
+        foreach (['app-panel-link', 'account-menu-link'] as $testId) {
+            $link = $document->querySelector("a[data-testid=\"{$testId}\"]");
+
+            $this->assertNotNull($link, "The {$testId} link is missing.");
+            $this->assertFalse($link->hasAttribute('wire:navigate'), "The {$testId} link uses wire:navigate.");
         }
     }
 }
