@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Fixed
+
+- An email sign-in code no longer works once a newer code exists for the same address. Requesting a code expires the earlier ones, but two requests at the same moment could each miss the other's code and leave both open.
+
 ## [v3.8.1] - 2026-12-17
 
 ### Added
