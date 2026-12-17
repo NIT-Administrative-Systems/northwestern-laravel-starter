@@ -122,7 +122,7 @@ final class AdministrationPanelProviderTest extends TestCase
         foreach (['app-panel-link', 'account-menu-link'] as $testId) {
             $link = $document->querySelector("a[data-testid=\"{$testId}\"]");
 
-            $this->assertNotNull($link, "The {$testId} link is missing.");
+            $this->assertInstanceOf(\Dom\Element::class, $link, "The {$testId} link is missing.");
             $this->assertFalse($link->hasAttribute('wire:navigate'), "The {$testId} link uses wire:navigate.");
         }
     }

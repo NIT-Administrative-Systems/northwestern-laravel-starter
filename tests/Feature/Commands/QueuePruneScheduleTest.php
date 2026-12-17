@@ -46,18 +46,16 @@ final class QueuePruneScheduleTest extends TestCase
         $this->assertSame([], $this->scheduled('queue:prune-batches'));
     }
 
-    /** @return array<string, array{mixed}> */
-    public static function retentionsThatKeepEverything(): array
+    /** @return \Iterator<string, array{mixed}> */
+    public static function retentionsThatKeepEverything(): \Iterator
     {
-        return [
-            'null' => [null],
-            'an empty value' => [''],
-            'a word' => ['thirty'],
-            'a unit' => ['30d'],
-            'a fraction' => ['1.5'],
-            'a negative number' => ['-1'],
-            'a boolean' => [true],
-        ];
+        yield 'null' => [null];
+        yield 'an empty value' => [''];
+        yield 'a word' => ['thirty'];
+        yield 'a unit' => ['30d'];
+        yield 'a fraction' => ['1.5'];
+        yield 'a negative number' => ['-1'];
+        yield 'a boolean' => [true];
     }
 
     /**
