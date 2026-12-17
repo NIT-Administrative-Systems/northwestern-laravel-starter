@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- The Applying Upstream Updates guide has a prompt for a coding agent that updates an application selectively. It sorts the changelog entries since the application's starter version into fixes to port, features to ask about, and changes that don't apply, waits for answers, then applies them in release order and lists any fix the application has that the starter lacks.
+
 ## [v3.8.0] - 2026-12-16
 
 ### Added
