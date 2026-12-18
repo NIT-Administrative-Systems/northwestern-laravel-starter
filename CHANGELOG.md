@@ -6,9 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.8.2] - 2026-12-18
+
 ### Fixed
 
 - An email sign-in code no longer works once a newer code exists for the same address. Requesting a code expires the earlier ones, but two requests at the same moment could each miss the other's code and leave both open.
+- Interface roles keep API-relevant permissions such as `view-users`. The role form offered them only to API Integration roles, and saving an interface role dropped them, so a person couldn't hold one through a role.
 
 ## [v3.8.1] - 2026-12-17
 
@@ -1221,7 +1224,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.1...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.2...HEAD
+[v3.8.2]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.1...v3.8.2
 [v3.8.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.0...v3.8.1
 [v3.8.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...v3.8.0
 [v3.7.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.0...v3.7.1

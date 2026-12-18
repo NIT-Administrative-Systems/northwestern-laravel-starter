@@ -16,8 +16,9 @@ use App\Domains\User\Models\User;
  *
  * An API Integration role holds API permissions only.
  *
- * Any other role holds interface permissions, and system-managed ones only from
- * an editor with Manage All. An editor without it leaves those as they were.
+ * Any other role holds any permission that isn't system-managed, API-relevant
+ * ones included, and system-managed ones only from an editor with Manage All.
+ * An editor without it leaves those as they were.
  *
  * Anything else in the editor's request is dropped, so a list the form hid, or
  * a value sent by hand, grants nothing. The change is audited on the role.
@@ -40,7 +41,7 @@ final readonly class SyncRolePermissions
         $grantable = $permissions
             ->filter(fn (Permission $permission): bool => $permission->system_managed
                 ? $grantsSystemPermissions
-                : $permission->api_relevant === $isApiRole)
+                : ! $isApiRole || $permission->api_relevant)
             ->pluck('name')
             ->all();
 

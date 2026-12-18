@@ -23,7 +23,7 @@ final class SyncRolePermissionsTest extends TestCase
 
         $this->sync($role, [SystemPermission::EditUsers, SystemPermission::ViewUsers], $this->editor());
 
-        $this->assertSame([SystemPermission::EditUsers->value], $this->namesOf($role));
+        $this->assertEqualsCanonicalizing([SystemPermission::EditUsers->value, SystemPermission::ViewUsers->value], $this->namesOf($role));
         $this->assertTrue(Audit::query()->where('event', AuditEvent::PermissionsModified->value)->where('auditable_id', $role->id)->exists());
     }
 

@@ -47,10 +47,12 @@ class RoleForm
 
             if ($permission->system_managed) {
                 $systemPermissions[$permission->name] = $permissionData;
-            } elseif ($permission->api_relevant) {
-                $apiPermissions[$permission->name] = $permissionData;
             } else {
                 $nonApiPermissions[$permission->name] = $permissionData;
+
+                if ($permission->api_relevant) {
+                    $apiPermissions[$permission->name] = $permissionData;
+                }
             }
         }
 
