@@ -34,7 +34,7 @@ Every role belongs to a **role type** that determines how it can be managed and 
 
 Nobody can give themselves a role, from the role’s **Assigned Users** tab or their own user record, Super Administrators included. Removing your own role is allowed.
 
-When a role is saved, its permissions come from the lists the form shows for the role’s type, kept to what that type allows: API permissions for an API Integration role, interface permissions for any other. System-managed permissions are saved only by someone with `ManageAll`; anyone else leaves a role’s system-managed permissions as they were. Changing a role’s type drops the permissions the new type doesn’t show.
+When a role is saved, its permissions come from the lists the form shows for the role’s type, kept to what that type allows: API-relevant permissions for an API Integration role, and for any other role, any permission that isn’t system-managed, API-relevant ones included. System-managed permissions are saved only by someone with `ManageAll`; anyone else leaves a role’s system-managed permissions as they were. Changing a role’s type drops the permissions the new type doesn’t show.
 
 ***
 
