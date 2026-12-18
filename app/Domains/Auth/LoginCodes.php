@@ -429,6 +429,11 @@ final readonly class LoginCodes
             return ValidationException::withMessages(['code' => self::REJECTED_CODE_MESSAGE]);
         }
 
+        // Issuing expires earlier codes, but two requests at once can both miss each other's.
+        if (LoginChallenge::query()->where('email', $challenge->email)->where('id', '>', $challenge->getKey())->exists()) {
+            return ValidationException::withMessages(['code' => self::REJECTED_CODE_MESSAGE]);
+        }
+
         if (! Hash::check($code, $challenge->code_hash)) {
             $challenge->increment('attempts');
 
