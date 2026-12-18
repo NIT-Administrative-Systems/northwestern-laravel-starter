@@ -361,6 +361,19 @@ final class LoginCodesTest extends TestCase
         $this->assertTrue($this->codes()->verify('222222', $this->request())->is($user));
     }
 
+    public function test_an_earlier_code_left_open_by_a_simultaneous_request_is_refused(): void
+    {
+        $this->codes = ['111111', '222222'];
+        $user = User::factory()->affiliate()->create(['email' => 'test@example.com']);
+        $this->codes()->request('test@example.com', $this->request());
+        $first = LoginChallenge::query()->sole();
+        $this->codes()->issueFor($user, $this->request());
+        // What a race leaves behind: the newer request's expiry update missed the earlier code.
+        $first->forceFill(['expires_at' => now()->addMinutes(10)])->save();
+
+        $this->assertRejected('code', 'That code didn\'t work', fn () => $this->codes()->verify('111111', $this->request()));
+    }
+
     public function test_wrong_codes_are_limited_per_email_across_challenges(): void
     {
         config(['local-auth.code.max_failed_per_day' => 3]);
