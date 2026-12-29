@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Security
+
+- Livewire is updated to 4.4.14 for a critical remote code execution vulnerability in components that use pagination ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)). Versions 4.3.2 through 4.4.13 are affected.
+
 ## [v3.8.2] - 2026-12-18
 
 ### Fixed
