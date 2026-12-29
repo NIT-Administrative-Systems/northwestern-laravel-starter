@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [v3.8.3] - 2026-12-29
+
 ### Security
 
 - Livewire is updated to 4.4.14 for a critical remote code execution vulnerability in components that use pagination ([GHSA-cj62-77f8-5j8p](https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p)). Versions 4.3.2 through 4.4.13 are affected.
@@ -1228,7 +1230,8 @@ First stable release. For installation, configuration, and usage guides, visit t
 - **CI pipeline**: GitHub Actions workflow with PHP/Node setup, database provisioning, Pest and Cypress test execution; Dependabot configuration.
 - **Developer tooling**: `.editorconfig`, `.prettierrc`, `.nvmrc` (Node v24), custom stubs, Rector configuration.
 
-[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.2...HEAD
+[Unreleased]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.3...HEAD
+[v3.8.3]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.2...v3.8.3
 [v3.8.2]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.1...v3.8.2
 [v3.8.1]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.8.0...v3.8.1
 [v3.8.0]: https://github.com/NIT-Administrative-Systems/northwestern-laravel-starter/compare/v3.7.1...v3.8.0
